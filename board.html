@@ -7,7 +7,7 @@
 //   ⚠ CV 는 deploy.sh 가 'var CV = ...' 를 가진 모든 HTML 을 찾아 매 배포마다 갱신한다.
 //     (여기 값을 손으로 고치거나 형식을 바꾸면 갱신에서 누락돼 무한 새로고침이 된다)
 (function(){
-    var CV = '20261115195611';
+    var CV = '20261115201056';
     function _verBusy(){
         try {
             var ae = document.activeElement;
@@ -822,7 +822,6 @@
             document.getElementById('pageTitle').innerText = titleMap[currentCountry] || titleMap['KR'];
         }
         
-        document.getElementById('btnWrite').style.display = 'inline-block';
         document.getElementById('btnWrite').innerHTML = T.writePost;
 
         // 2026-07-17: 「지금 발행」 노출 판정.
@@ -830,6 +829,9 @@
         //   (config.js:310-322) 지금과 잠시 뒤 두 번 확인한다.
         _syncPromoBtn();
         setTimeout(() => _syncPromoBtn(), 1500);
+        // 2026-11-15: 글쓰기 버튼도 같은 사유(비동기 인증)로 두 번 동기화
+        _syncWriteBtn();
+        setTimeout(() => _syncWriteBtn(), 1500);
 
         // i18n: 정적 UI 번역 적용
         document.getElementById('btnBackList').textContent = T.back;
@@ -1413,7 +1415,7 @@
         const btnWrite = document.getElementById('btnWrite');
         const loadMore = document.getElementById('loadMoreArea');
         if (sec === 'list') {
-            btnWrite.style.display = 'inline-block';
+            _syncWriteBtn();
             if(loadMore && !isLastPage) loadMore.style.display = 'block';
         } else {
             btnWrite.style.display = 'none';
@@ -1433,6 +1435,16 @@
             sec = (list && list.style.display !== 'none') ? 'list' : 'other';
         }
         b.style.display = (sec === 'list' && category === 'blog' && isAdmin) ? 'inline-block' : 'none';
+    }
+
+    // 2026-11-15: 스팸 차단 — 글쓰기 버튼 노출 제어.
+    //   블로그는 공식 SEO 글 전용 → 사장님(관리자)만. 그 외 게시판은 로그인 회원만.
+    //   최종 차단은 서버 RLS(blog_posts). 버튼을 숨겨 UX·봇 노출을 줄인다.
+    function _syncWriteBtn() {
+        const b = document.getElementById('btnWrite');
+        if (!b) return;
+        const allowed = (category === 'blog') ? isAdmin : !!currentUser;
+        b.style.display = allowed ? 'inline-block' : 'none';
     }
 
     window.promoPublishNow = async function (btn) {
@@ -1531,6 +1543,9 @@
 
         document.getElementById('btnSubmitPost').onclick = async () => {
             const btn = document.getElementById('btnSubmitPost');
+            // 2026-11-15: 스팸 차단 — 비로그인/권한없음 작성 차단 (서버 RLS 와 동일 기준)
+            if (!currentUser) { showToast(window.t ? window.t('msg_login_required') : '로그인 후 작성할 수 있습니다.', 'warn'); return; }
+            if (category === 'blog' && !isAdmin) { showToast('블로그는 관리자만 작성할 수 있습니다.', 'warn'); return; }
             const title = document.getElementById('inputTitle').value;
             
             // [수정] 저장 전 비디오 태그 변환
