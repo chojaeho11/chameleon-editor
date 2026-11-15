@@ -449,14 +449,20 @@ function generateBlogHtml(post, cc) {
     const postUrl = `${domain}/board.html?cat=blog&country=${cc}&id=${post.id}`;
     const img = post.thumbnail || meta.og_image || '';
 
+    // 2026-11-15 SEO 강화: 키워드(해시태그) + publisher.logo(구글 Article 리치결과 요건).
+    const _kw = Array.isArray(meta.hashtags)
+        ? meta.hashtags.map((h) => String(h).replace(/^#/, '').trim()).filter(Boolean).join(', ')
+        : (typeof meta.keywords === 'string' ? meta.keywords : '');
+    const _logo = 'https://qinvtnhiidtmrzosyvys.supabase.co/storage/v1/object/public/design/logo_icon.png';
     const jsonLd = JSON.stringify({
         "@context": "https://schema.org", "@type": "BlogPosting",
         "headline": title, "description": desc,
         "image": img ? [img] : undefined,
-        "datePublished": post.created_at, "dateModified": post.created_at,
-        "author": { "@type": "Organization", "name": post.author_name || siteName },
-        "publisher": { "@type": "Organization", "name": siteName, "url": domain },
+        "datePublished": post.created_at, "dateModified": post.updated_at || post.created_at,
+        "author": { "@type": "Organization", "name": post.author_name || siteName, "url": domain },
+        "publisher": { "@type": "Organization", "name": siteName, "url": domain, "logo": { "@type": "ImageObject", "url": _logo } },
         "mainEntityOfPage": { "@type": "WebPage", "@id": postUrl },
+        "keywords": _kw || undefined,
         "inLanguage": lang
     });
 
@@ -489,6 +495,7 @@ function generateBlogHtml(post, cc) {
     return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escHtml(title)} - ${escHtml(siteName)}</title>
 <meta name="description" content="${escHtml(desc)}">
+${_kw ? `<meta name="keywords" content="${escHtml(_kw)}">` : ''}
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="${escHtml(siteName)}">
@@ -497,6 +504,11 @@ function generateBlogHtml(post, cc) {
 <meta property="og:image" content="${escHtml(img)}">
 <meta property="og:url" content="${escHtml(postUrl)}">
 <meta property="article:published_time" content="${escHtml(post.created_at || '')}">
+${(Array.isArray(meta.hashtags) ? meta.hashtags : []).map((h) => `<meta property="article:tag" content="${escHtml(String(h).replace(/^#/, '').trim())}">`).join('\n')}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escHtml(title)}">
+<meta name="twitter:description" content="${escHtml(desc)}">
+<meta name="twitter:image" content="${escHtml(img)}">
 <link rel="canonical" href="${escHtml(postUrl)}">
 ${alts}<script type="application/ld+json">${jsonLd}</script>
 ${faqLd}

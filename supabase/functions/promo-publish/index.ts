@@ -525,9 +525,9 @@ ${inquiryLabel}: ${esc(L.contact)}<br>
                 if (!sourceId) sourceId = ins.data.id;   // 첫 글(KR)을 원본으로
                 results.push({ lang: L.lang, post_id: ins.data.id, title: c.title });
 
-                // ── 인스타/쓰레드 — 설정이 있을 때만 (없으면 조용히 스킵)
+                // ── 인스타/쓰레드/페북 — 설정이 있을 때만 (없으면 조용히 스킵). 2026-11-15: facebook 추가.
                 if (L.lang === "kr") {
-                    for (const platform of ["instagram", "threads"]) {
+                    for (const platform of ["instagram", "threads", "facebook"]) {
                         try {
                             const { data: cfg } = await sb.from("marketing_social_config")
                                 .select("enabled").eq("platform", platform).maybeSingle();

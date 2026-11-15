@@ -62,6 +62,17 @@ serve(async (req) => {
                 return jsonRes({ error: "Unknown platform: " + platform }, 400);
         }
 
+        // 2026-11-15: 발행글 기록 — meta-auto-reply 가 이 글들의 댓글만 감시. (post_id 가 있는 플랫폼만)
+        try {
+            const _pid = result?.post_id;
+            if (_pid) {
+                await sb.from("marketing_published_posts").upsert({
+                    platform, post_id: String(_pid), media_url: image_url || null,
+                    caption: (title || summary || "").slice(0, 500),
+                }, { onConflict: "platform,post_id" });
+            }
+        } catch (_e) { console.warn("published_posts record fail:", _e); }
+
         return jsonRes({ success: true, platform, result });
 
     } catch (error: any) {
