@@ -17668,7 +17668,10 @@ html, body { background: #ffffff !important; }
             isInstaPanel: !!state.isInstaPanel,
             // 2026-09-03: 인스타판넬 — 고객이 완성 파일을 직접 업로드했으면(무료디자인 불필요) 표시.
             //   → 주문 시 무료디자인 의뢰(design_requests) 자동등록 skip (불필요한 디자이너 지급 방지).
-            instaHasFinal: (state.isInstaPanel && !!state.file) || null,
+            // 2026-11-20 버그#76: 에디터 자동생성 PDF(inline-design-*.pdf)를 '완성본'으로 오인해
+            //   모든 인스타 주문이 디자인보드 자동등록에서 skip 되던 버그. 진짜 고객 업로드 파일만 완성본으로 인정.
+            instaHasFinal: (state.isInstaPanel && !!state.file
+                && !/^inline-design-/.test(String((state.file && state.file.name) || ''))) || null,
             instaTitle: (state.instaTitle || '') || null,
             instaSub: (state.instaSub || '') || null,
             instaHashtag: (state.instaHashtag || '') || null,
@@ -20265,7 +20268,10 @@ html, body { background: #ffffff !important; }
             // 2026-08-17: 무료 스와치(상품가 0원이지만 실제 배송되는 물건)는 소계 0원 면제에서 제외 → 택배비 2,500원 부과 (사장님 지시).
             //   패브릭 항목이 있으면 소계가 0이어도 배송비는 부과 (스와치는 fabric 으로 인식됨).
             var _shipExempt = _hasAmountOrder || (_allProductSub <= 0 && !cart.some(_soIsFabricItem)) || _allDesignFee;
-            shipTotal = _shipExempt ? 0 : 2500;   // 2026-07-28: 일반택배 정액 5,000→2,500원 (사장님 지시)
+            // 2026-11-20 버그#77(최연두): 일반 배너·대형종이 등 비(非)허니콤 상품에서 고객이 유료 지방배송
+            //   (지방택배 3만/5만 등)을 선택했는데, 여기서 2,500 정액으로 덮어써 결제 시 그 배송비가 사라지던 문제.
+            //   → 이미 선택된 실제 배송비(shipTotal = itemShipFees max)가 정액보다 크면 그 값을 유지한다.
+            shipTotal = _shipExempt ? 0 : Math.max(2500, shipTotal || 0);   // 2026-07-28: 일반택배 정액 5,000→2,500원
         }
         // 2026-06-30: JP 사이트 — 일반 택배 카트 배송비 500엔(5,000원) 정액 통일 (2026-07-01 1000엔→500엔).
         //   제외(실비/면제 유지): 시공(가벽·등신대·스카시)·원판/종이매대 트럭·금액주문·디자인비 전용·패브릭전용.

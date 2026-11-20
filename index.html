@@ -84,7 +84,7 @@
 //   deploy.sh 가 매 배포마다 version.txt + 아래 CV 를 동일 stamp 로 교체 → 구버전 클라이언트가 스스로 최신화.
 //   최초 로드 시 즉시(입력 전이라 안전) + 탭 재포커스/온라인/bfcache 복귀 시 재체크(작업 중이면 보류).
 (function(){
-    var CV = '20261120120245';
+    var CV = '20261120122117';
     function _verBusy(){
         try {
             var ae = document.activeElement;
@@ -4123,6 +4123,17 @@ html.fr-clone #wholesaleBoardSection { display:none !important; }
                     patched.__redistributed = needRedistribute;
                     return patched;
                 });
+                // 2026-11-20 버그#74(박성희): 비례 분배 시 항목별 Math.round 반올림 나머지가 유실되어
+                //   결제 합계가 견적액(orderTotal)과 1원 등 어긋나던 문제. 마지막 항목에 차액을 흡수시켜
+                //   sum(items.price) === orderTotal 정확히 일치시킨다. (개인결제는 1원 오차도 허용 안 됨)
+                if (needRedistribute && cartItems.length > 0) {
+                    var _distSum = cartItems.reduce(function (s, c) { return s + (Number(c.price) || 0); }, 0);
+                    var _distDiff = orderTotal - _distSum;
+                    if (_distDiff !== 0) {
+                        var _last = cartItems[cartItems.length - 1];
+                        _last.price = (Number(_last.price) || 0) + _distDiff;
+                    }
+                }
                 console.log('[payPendingQuote] orderTotal:', orderTotal, 'estSum:', estSum, 'redistribute:', needRedistribute, 'qtySum:', qtySum);
                 cartItems.forEach(function (ci, i) {
                     console.log('  cartItem[' + i + ']:', { price: ci.price, qty: ci.qty, source: ci.source, product_price: ci.product?.price, __redistributed: ci.__redistributed });
@@ -11255,7 +11266,7 @@ window.filterFxCards = function(cat, btn) {
 <script type="module" src="./main.js?v=449"></script>
 <!-- 2026-05-12: 간편 주문 모달 (window.openSimpleOrderModal(productCode)) + showChoiceModal 자동 라우팅 -->
 <script src="/editor-rail.js?v=5"></script>
-<script src="/simple_order.js?v=941"></script>
+<script src="/simple_order.js?v=942"></script>
 <script src="/sns-ranking.js?v=11"></script>
 <!-- 2026-06-25: 게임형 제품 주문 튜토리얼 (window._tutMaybeStart). simple_order.js 다음에 로드 -->
 <script src="/product-tutorial.js?v=733"></script>

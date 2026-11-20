@@ -1509,7 +1509,7 @@ ${JSON.stringify(categories.filter((c: any) => !_skipSubCats.has(c.code) && !_sk
             if (!res.ok) {
                 const errText = await res.text();
                 console.error("Claude API Error:", res.status, errText);
-                throw new Error("API error " + res.status);
+                throw new Error("API error " + res.status + ": " + String(errText).slice(0, 400));
             }
 
             const data = await res.json();

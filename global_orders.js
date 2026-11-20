@@ -1926,8 +1926,14 @@ window.loadOrders = async () => {
 
         // [핵심 2] 임시작성 및 관리자차단 건 숨김
         // 2026-05-22: 국가/해외 필터 사용 시에는 임시작성(Stripe 누락 후보) 도 표시
+        // 2026-11-20 버그#75: 정확한 주문번호(숫자) 검색 시에는 '임시작성' 도 보이게 한다.
+        //   카드결제는 주문을 '임시작성'으로 먼저 만들고 결제성공 후 '접수됨'으로 전환하는데,
+        //   전환이 누락되면(탭 조기 종료/confirm 실패, 특히 비회원) 결제됐어도 '임시작성'에 갇혀
+        //   관리자가 주문번호로 검색해도 안 나왔다. (주문 9117 — 이선율 제보)
         const _overseaModes = ['__jp__','__us__','__overseas_pay__','__overseas_text__','__overseas__','__jp_text__','__en_text__'];
-        if (_overseaModes.includes(siteFilter)) {
+        const _numSearchLO = searchKeyword ? String(searchKeyword).replace(/[#＃,\s원¥$￥]/g, '') : '';
+        const _isExactIdSearchLO = /^\d+$/.test(_numSearchLO);
+        if (_overseaModes.includes(siteFilter) || _isExactIdSearchLO) {
             query = query.neq('status', '관리자차단');
         } else {
             query = query.neq('status', '임시작성').neq('status', '관리자차단');
