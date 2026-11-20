@@ -33,7 +33,7 @@ const MODEL_FALLBACK = "claude-haiku-4-5-20251001";
 //   2026-07-17: 영어권 도메인은 chameleon.design. cafe3355.com 은 종이매대 전용 랜딩이라
 //   블로그가 없다(_worker.js:609) — 글 안의 링크가 엉뚱한 페이지로 가고 있었다.
 //   contact/fabricSite: 글 말미 안내에 들어갈 실제 연락처·사이트 (2026-07-17 사장님 지시).
-//     한국 = 본사 031-366-1984 / 일본 = 나나미 090-5397-0420 (LINE @astro.0420)
+//     한국 = 본사 031-366-1984 / 일본 = 한국오피스 031-366-1984 (2026-11-20 일본담당 퇴사: 개인 LINE/번호 제거)
 //     번호는 실제 사이트에서 확인한 값 — 임의로 바꾸지 말 것.
 const LANGS = [
     // author: 작성자명도 해당 언어로 (일본 사이트에 '카멜레온프린팅' 이 한글로 뜨던 문제)
@@ -43,7 +43,7 @@ const LANGS = [
     },
     {
         lang: "ja", countryCode: "JP", label: "日本語", site: "www.cafe0101.com", author: "カメレオンプリンティング",
-        contact: "ナナミ 090-5397-0420 (LINE: @astro.0420)", fabricSite: "www.cotton-printer.com",
+        contact: "韓国オフィス 031-366-1984", fabricSite: "www.cotton-printer.com",
     },
     {
         lang: "en", countryCode: "US", label: "English", site: "www.chameleon.design", author: "Chameleon Printing",

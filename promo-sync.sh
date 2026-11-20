@@ -142,5 +142,15 @@ if [ "${1:-}" = "--now" ]; then
         -d '{"maxPhotos":12,"force":true}'
     echo
 elif [ $ok -gt 0 ]; then
-    echo "[promo] ${ok}장 올렸습니다. 블로그 화면의 [지금 발행] 버튼을 누르면 글이 나갑니다."
+    # 2026-11-15: 업로드 직후 바로 발행 트리거.
+    #   (사장님 제보: "사진은 사라지는데 글이 안 써짐" — 업로드 성공 시 사진은 즉시 _완료 로 이동하지만
+    #    발행은 15분 크론까지 지연돼 '사진도 없고 글도 없는' 상태로 보였다. 타이밍 문제.)
+    #   force 없이 호출 → auto_publish 킬스위치는 존중(끄면 안 나감).
+    #   promo-publish 가 'new' 를 즉시 processing 으로 선점하므로 15분 크론과 겹쳐도 중복 발행 안 됨.
+    echo "[promo] ${ok}장 업로드 완료 → 발행 트리거..."
+    curl -s -X POST "${SUPABASE_URL}/functions/v1/promo-publish" \
+        -H "Authorization: Bearer ${SUPABASE_SERVICE_KEY}" \
+        -H "Content-Type: application/json" \
+        -d '{"maxPhotos":12}' >/dev/null 2>&1
+    echo "[promo] 발행 요청됨 (글 작성 1~3분 소요). 안 나가면 블로그 [지금 발행] 또는 15분 크론이 재시도."
 fi

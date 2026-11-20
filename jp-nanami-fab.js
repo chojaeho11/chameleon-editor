@@ -1,7 +1,8 @@
 // ============================================================
-// jp-nanami-fab.js — JP 사이트 전용 우측 하단 ナナミ 연락처 FAB
+// jp-nanami-fab.js — JP 사이트 전용 우측 하단 日本担当 연락처 FAB
 //   적용 조건: cafe0101.com / cotton-printer.com / lang=ja
-//   기능: 우측 하단 그린 LINE 원형 버튼 → 클릭 시 ナナミ 전화/QR/LINE 모달
+//   기능: 우측 하단 버튼 → 클릭 시 日本担当(한국오피스) 전화 모달
+//   2026-11-20: 일본담당 퇴사 → 개인전화/LINE 제거, 한국오피스 031-366-1984 로 교체
 //   주입 방식: 어떤 페이지에 include 해도 안전 (이미 있으면 중복 생성 안 함)
 // 2026-06-11
 // ============================================================
@@ -125,24 +126,17 @@
         modal.innerHTML = '\
             <div class="jpn-card">\
                 <div class="jpn-head">\
-                    <div class="jpn-title">📞 日本担当 · ナナミ</div>\
+                    <div class="jpn-title">📞 日本担当</div>\
                     <button type="button" class="jpn-close" aria-label="Close">✕</button>\
                 </div>\
-                <a class="jpn-phone" href="tel:09053970420">\
-                    <div class="jpn-phone-flag">🇯🇵</div>\
+                <a class="jpn-phone" href="tel:+82313661984">\
+                    <div class="jpn-phone-flag">🇰🇷</div>\
                     <div class="jpn-phone-info">\
-                        <div class="jpn-phone-label">JAPAN DIRECT · ナナミ</div>\
-                        <div class="jpn-phone-num">090-5397-0420</div>\
-                        <div class="jpn-phone-hours">平日 10:00 - 19:00 JST</div>\
+                        <div class="jpn-phone-label">韓国オフィス</div>\
+                        <div class="jpn-phone-num">031-366-1984</div>\
+                        <div class="jpn-phone-hours">平日 09:00 - 18:00 (KST)</div>\
                     </div>\
                 </a>\
-                <div class="jpn-qr">\
-                    <img src="/line_qr_jp.jpg?v=1" alt="LINE QR" loading="lazy">\
-                    <div class="jpn-qr-label"><i class="fa-brands fa-line"></i> QRコードでLINE追加</div>\
-                    <a class="jpn-line-btn" href="https://line.me/ti/p/~astro.0420" target="_blank" rel="noopener">\
-                        <span>LINEで相談</span>\
-                    </a>\
-                </div>\
             </div>\
         ';
         document.body.appendChild(modal);

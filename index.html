@@ -84,7 +84,7 @@
 //   deploy.sh 가 매 배포마다 version.txt + 아래 CV 를 동일 stamp 로 교체 → 구버전 클라이언트가 스스로 최신화.
 //   최초 로드 시 즉시(입력 전이라 안전) + 탭 재포커스/온라인/bfcache 복귀 시 재체크(작업 중이면 보류).
 (function(){
-    var CV = '20261115201056';
+    var CV = '20261120120245';
     function _verBusy(){
         try {
             var ae = document.activeElement;
@@ -1714,11 +1714,11 @@ html.fr-clone #wholesaleBoardSection { display:none !important; }
                  (window.CURRENT_LANG || 'kr')).toLowerCase();
 
             // 매니저 영역 로케일별 분기: 전화 / VIP 결제 라벨 + onclick
-            //   JP: 나나미 직통 / VIP → 특정상거래법 (/tokushoho)
+            //   JP: 日本担当 직통 / VIP → 특정상거래법 (/tokushoho)
             //   EN/US/Other: 히바 / VIP → /tokushoho (영문 페이지로 fallback)
             var localePhone = {
-                ja:  { tel:'+819053970420', label:'担当 ナナミ' },
-                en:  { tel:'+819053970420', label:'Contact Hiba' },
+                ja:  { tel:'+82313661984', label:'日本担当' },
+                en:  { tel:'+82313661984', label:'Contact Hiba' },
                 kr:  null
             };
             var phoneBtn = document.querySelector('#mgrActionsGrid .mgr-action.mgr-phone');
@@ -1742,13 +1742,7 @@ html.fr-clone #wholesaleBoardSection { display:none !important; }
                     vipIcon.className = 'fa-solid fa-scale-balanced';
                 }
             }
-            // 2026-06-11: QR 카드 라벨 — JP/EN 분기
-            var qrLbl = document.getElementById('mgrPhoneJpQrLabel');
-            var qrBtn = document.getElementById('mgrPhoneJpQrBtn');
-            if (lang === 'en') {
-                if (qrLbl) qrLbl.textContent = 'Scan to add LINE';
-                if (qrBtn) qrBtn.textContent = 'Chat on LINE';
-            }
+            // 2026-11-20: JP LINE QR 카드 제거됨 (일본담당 퇴사)
         })();
         </script>
 
@@ -1785,11 +1779,10 @@ html.fr-clone #wholesaleBoardSection { display:none !important; }
         <div id="jpLineContact" style="display:none; flex:1 1 320px; min-width:0;">
             <div style="height:100%; box-sizing:border-box; background:radial-gradient(130% 90% at 50% -20%, rgba(6,199,85,0.15) 0%, rgba(255,255,255,0) 42%), linear-gradient(165deg, #2c2c2e 0%, #1a1a1c 45%, #050506 100%); border:1px solid rgba(6,199,85,0.3); border-radius:12px; padding:18px 22px; box-shadow:0 22px 55px -14px rgba(0,0,0,0.75), inset 0 1px 0 rgba(6,199,85,0.18); font-family:'Pretendard','Inter','Noto Sans KR',sans-serif;">
                 <div style="display:flex; align-items:center; gap:14px; padding-bottom:10px; border-bottom:1px dashed rgba(6,199,85,0.25);">
-                    <img src="/line_qr_jp.jpg?v=1" alt="LINE QR" style="width:72px; height:72px; border-radius:10px; flex-shrink:0; background:#fff; padding:3px; box-shadow:0 4px 14px rgba(6,199,85,0.3);">
                     <div style="text-align:left; min-width:0; flex:1;">
-                        <div style="font-size:13.5px; font-weight:300; color:#86efac; margin-bottom:6px; letter-spacing:0.3px;"><i class="fa-brands fa-line"></i> LINEでお問い合わせ</div>
-                        <div style="font-size:12px; color:#fff; font-weight:500; line-height:1.45; margin-bottom:3px;">ナナミ <a href="https://line.me/ti/p/~astro.0420" target="_blank" rel="noopener" style="color:#86efac; font-weight:300; text-decoration:none; font-size:11px; margin-left:4px;">@astro.0420</a></div>
-                        <a href="tel:09053970420" style="color:#86efac; font-weight:300; text-decoration:none; font-size:12px;"><i class="fa-solid fa-phone" style="font-size:10px;"></i> 090-5397-0420</a>
+                        <div style="font-size:13.5px; font-weight:300; color:#86efac; margin-bottom:6px; letter-spacing:0.3px;">日本担当 お問い合わせ</div>
+                        <div style="font-size:12px; color:#fff; font-weight:500; line-height:1.45; margin-bottom:3px;">韓国オフィス</div>
+                        <a href="tel:+82313661984" style="color:#86efac; font-weight:300; text-decoration:none; font-size:12px;"><i class="fa-solid fa-phone" style="font-size:10px;"></i> 031-366-1984</a>
                     </div>
                 </div>
                 <!-- 견적 금액 입력 + 결제 (LINE 카드 안에 통합) -->
@@ -2093,9 +2086,8 @@ html.fr-clone #wholesaleBoardSection { display:none !important; }
             html[data-site="US"] #mgrPhoneList .mgr-kr-only,
             html[data-site="JP"] #mgrPhoneList #mgrPhoneSlot,
             html[data-site="US"] #mgrPhoneList #mgrPhoneSlot { display:none !important; }
-            /* JP — ナナミ(JP) 카드 + LINE QR */
+            /* JP — 日本担当(한국오피스) 직통 카드 */
             html[data-site="JP"] #mgrPhoneList #mgrPhoneJp { display:flex !important; }
-            html[data-site="JP"] #mgrPhoneList #mgrPhoneJpQr { display:flex !important; }
             /* 2026-06-12: US/EN — Hyerim Seo (Director) 단일 카드만 표시 */
             html[data-site="US"] #mgrPhoneList #mgrPhoneUsQr { display:flex !important; }
             /* 2026-06-12: 중복 작은 카드(mgrPhoneUs) 는 노출 안 함 — 정보 풀와이드 mgrPhoneUsQr 에 통합 */
@@ -2474,12 +2466,12 @@ html.fr-clone #wholesaleBoardSection { display:none !important; }
             <div id="mgrPhoneListHidden" style="display:none;">
             <div id="mgrPhoneList">
                 <!-- 2026-09-17(사장님): 출고실(본사) 전화번호 노출 제거 -->
-                <!-- 2026-05-28: JP 전용 ナナミ 직통 카드 — 일본 도메인(cafe0101.com)에서만 표시 -->
-                <a href="tel:09053970420" id="mgrPhoneJp" style="display:none; flex-direction:row; align-items:center; justify-content:center; gap:14px; padding:16px 18px; background:rgba(6,199,85,0.18); border:1.5px solid rgba(6,199,85,0.55); border-radius:12px; text-decoration:none; color:#fff; font-size:13px; font-weight:800; text-align:center; min-width:0; box-shadow:inset 0 1px 0 rgba(255,255,255,0.15), 0 4px 14px rgba(6,199,85,0.25); backdrop-filter:blur(4px);">
-                    <span style="font-size:22px;">🇯🇵</span>
+                <!-- 2026-05-28: JP 전용 日本担当 직통 카드 — 일본 도메인(cafe0101.com)에서만 표시 -->
+                <a href="tel:+82313661984" id="mgrPhoneJp" style="display:none; flex-direction:row; align-items:center; justify-content:center; gap:14px; padding:16px 18px; background:rgba(6,199,85,0.18); border:1.5px solid rgba(6,199,85,0.55); border-radius:12px; text-decoration:none; color:#fff; font-size:13px; font-weight:800; text-align:center; min-width:0; box-shadow:inset 0 1px 0 rgba(255,255,255,0.15), 0 4px 14px rgba(6,199,85,0.25); backdrop-filter:blur(4px);">
+                    <span style="font-size:22px;">🇰🇷</span>
                     <div style="display:flex; flex-direction:column; align-items:flex-start; gap:2px;">
-                        <span style="font-size:11px; opacity:0.85; letter-spacing:0.5px;">東京・大阪 直通担当</span>
-                        <b style="color:#fff; font-size:16px; white-space:nowrap; letter-spacing:0.3px;">ナナミ · 090-5397-0420</b>
+                        <span style="font-size:11px; opacity:0.85; letter-spacing:0.5px;">韓国オフィス</span>
+                        <b style="color:#fff; font-size:16px; white-space:nowrap; letter-spacing:0.3px;">日本担当 · 031-366-1984</b>
                     </div>
                 </a>
                 <!-- 2026-06-12: US/해외 전용 Hyerim Seo (Director) 직통 카드 — 영어 사이트에서 표시 -->
@@ -2490,23 +2482,8 @@ html.fr-clone #wholesaleBoardSection { display:none !important; }
                         <b style="color:#fff; font-size:16px; white-space:nowrap; letter-spacing:0.3px;">CEO Direct · +82 10-8821-2626</b>
                     </div>
                 </a>
-                <!-- 2026-06-11: JP 전용 LINE QR 카드 — 풀와이드, 가로 레이아웃 (QR 좌측 + 텍스트 우측) -->
-                <div id="mgrPhoneJpQr" style="display:none; flex-direction:row; align-items:center; gap:18px; padding:16px 18px; background:linear-gradient(135deg,#ffffff 0%,#f0fdf4 100%); border:1.5px solid rgba(6,199,85,0.45); border-radius:14px; box-shadow:0 6px 20px rgba(6,199,85,0.18);">
-                    <div style="flex-shrink:0; padding:6px; background:#fff; border-radius:10px; border:1px solid rgba(6,199,85,0.18); box-shadow:0 2px 8px rgba(0,0,0,0.06);">
-                        <img src="/line_qr_jp.jpg?v=1" alt="LINE QR" style="width:120px; height:120px; object-fit:contain; display:block; border-radius:4px;">
-                    </div>
-                    <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:8px; align-items:flex-start;">
-                        <div style="display:flex; align-items:center; gap:8px;">
-                            <i class="fa-brands fa-line" style="font-size:22px; color:#06C755;"></i>
-                            <span id="mgrPhoneJpQrLabel" style="font-size:13.5px; font-weight:900; color:#0c4a2e; line-height:1.3; word-break:keep-all;">QRコードでLINE追加</span>
-                        </div>
-                        <div id="mgrPhoneJpQrSub" style="font-size:11.5px; color:#475569; line-height:1.5; word-break:keep-all;">スマホでQRを読み込むか<br>下のボタンをタップ</div>
-                        <a href="https://line.me/ti/p/~astro.0420" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; padding:9px 18px; background:linear-gradient(135deg,#06C755,#04a247); color:#fff; border-radius:30px; text-decoration:none; font-size:12.5px; font-weight:800; box-shadow:0 4px 12px rgba(6,199,85,0.4); white-space:nowrap;">
-                            <i class="fa-brands fa-line" style="font-size:14px;"></i>
-                            <span id="mgrPhoneJpQrBtn">LINEで相談</span>
-                        </a>
-                    </div>
-                </div>
+                <!-- 2026-11-20: JP LINE QR 카드 제거 (일본담당 퇴사, 개인 LINE 폐지) -->
+
                 <!-- 2026-06-12: US/해외 듀얼 컨택 카드 — 세로 스택 (한국 사무실 전화 빼고 대표 이메일).
                      ① CEO Direct (+82 10-8821-2626)
                      ② Hiba · International Manager (+212 617-901092)
@@ -7899,7 +7876,7 @@ async function handleSubReturn() {
             <!-- 2026-05-14: KR은 전화번호, 해외(JP/US)는 Channel Talk -->
             <!-- 2026-09-17(사장님): 본사(031-366-1984) 제거 — KR 고객은 전화안내(매니저 모달)로 유도 -->
             <strong class="cs-contact cs-contact-kr"><a href="#" onclick="event.preventDefault(); if(window._openMgrPhoneModal) window._openMgrPhoneModal();" style="color:inherit; text-decoration:none; cursor:pointer;">전화 문의 (매니저 안내)</a></strong>
-            <strong class="cs-contact cs-contact-jp"><a href="tel:09053970420" style="color:inherit; text-decoration:none;">090-5397-0420</a></strong>
+            <strong class="cs-contact cs-contact-jp"><a href="tel:+82313661984" style="color:inherit; text-decoration:none;">031-366-1984</a></strong>
             <strong class="cs-contact cs-contact-overseas">Channel Talk</strong>
             <p>
                 <span data-i18n="footer_cs_time">평일 09:00 ~ 18:00</span> <br>
@@ -7927,7 +7904,7 @@ async function handleSubReturn() {
         <h2 style="font-size:20px; font-weight:700; margin-bottom:20px; color:#1e293b;">特定商取引法に基づく表示</h2>
         <table style="width:100%; border-collapse:collapse; font-size:14px; line-height:1.8;">
             <tr style="border-bottom:1px solid #e2e8f0;"><th style="padding:12px 8px; text-align:left; width:35%; background:#f8fafc; color:#475569; font-weight:600;">販売業者</th><td style="padding:12px 8px;" data-i18n="footer_company_value">Chameleon printing 株式会社</td></tr>
-            <tr style="border-bottom:1px solid #e2e8f0;"><th style="padding:12px 8px; text-align:left; background:#f8fafc; color:#475569; font-weight:600;">代表者</th><td style="padding:12px 8px;" data-i18n="footer_ceo_value">ナナミ</td></tr>
+            <tr style="border-bottom:1px solid #e2e8f0;"><th style="padding:12px 8px; text-align:left; background:#f8fafc; color:#475569; font-weight:600;">代表者</th><td style="padding:12px 8px;" data-i18n="footer_ceo_value">※代表者変更手続中</td></tr>
             <tr style="border-bottom:1px solid #e2e8f0;"><th style="padding:12px 8px; text-align:left; background:#f8fafc; color:#475569; font-weight:600;">所在地</th><td style="padding:12px 8px;" data-i18n="footer_addr_value">〒270-0023 千葉県松戸市八ヶ崎七丁目32番地11 3階 B区画</td></tr>
             <tr style="border-bottom:1px solid #e2e8f0;"><th style="padding:12px 8px; text-align:left; background:#f8fafc; color:#475569; font-weight:600;">電話番号</th><td style="padding:12px 8px;" data-i18n="footer_cs_phone">047-712-1148</td></tr>
             <tr style="border-bottom:1px solid #e2e8f0;"><th style="padding:12px 8px; text-align:left; background:#f8fafc; color:#475569; font-weight:600;">営業時間</th><td style="padding:12px 8px;" data-i18n="footer_cs_time">平日 09:00 ~ 18:00</td></tr>
@@ -11278,10 +11255,10 @@ window.filterFxCards = function(cat, btn) {
 <script type="module" src="./main.js?v=449"></script>
 <!-- 2026-05-12: 간편 주문 모달 (window.openSimpleOrderModal(productCode)) + showChoiceModal 자동 라우팅 -->
 <script src="/editor-rail.js?v=5"></script>
-<script src="/simple_order.js?v=940"></script>
+<script src="/simple_order.js?v=941"></script>
 <script src="/sns-ranking.js?v=11"></script>
 <!-- 2026-06-25: 게임형 제품 주문 튜토리얼 (window._tutMaybeStart). simple_order.js 다음에 로드 -->
-<script src="/product-tutorial.js?v=732"></script>
+<script src="/product-tutorial.js?v=733"></script>
 <!-- 2026-05-12: 크로스도메인 통합 카트 동기화 (cotton-print + cafe2626/0101/3355 공유) -->
 <script src="/cart_sync.js?v=25"></script>
 
@@ -12557,7 +12534,7 @@ window.filterFxCards = function(cat, btn) {
 })();
 </script>
 
-    <script src="/jp-nanami-fab.js?v=2" defer></script>
+    <script src="/jp-nanami-fab.js?v=3" defer></script>
 
     <!-- 2026-06-12: JP 주문조회 모달 (cotton_print 패턴 — 로그인 자동조회 + 전화 4자리) — JP 에서만 활성 -->
     <script src="/cp-order-lookup.js?v=2" defer></script>

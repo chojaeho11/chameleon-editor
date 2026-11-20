@@ -128,32 +128,14 @@
                     <div class="cp6ab-title">📞 担当者 直通</div>\
                     <button type="button" class="cp6ab-close" onclick="window._cp6abClosePhone()">✕</button>\
                 </div>\
-                <a class="cp6ab-phonecard" href="tel:09053970420">\
-                    <div class="cp6ab-phoneflag">🇯🇵</div>\
-                    <div class="cp6ab-phoneinfo">\
-                        <div class="cp6ab-phonelbl">日本担当 · ナナミ</div>\
-                        <div class="cp6ab-phonenum">090-5397-0420</div>\
-                        <div class="cp6ab-phonehrs">平日 10:00 - 19:00 JST</div>\
-                    </div>\
-                </a>\
                 <a class="cp6ab-phonecard hq" href="tel:+82313661984">\
                     <div class="cp6ab-phoneflag">🇰🇷</div>\
                     <div class="cp6ab-phoneinfo">\
-                        <div class="cp6ab-phonelbl">本社 (韓国)</div>\
+                        <div class="cp6ab-phonelbl">韓国オフィス</div>\
                         <div class="cp6ab-phonenum">+82-31-366-1984</div>\
                         <div class="cp6ab-phonehrs">平日 09:00 - 18:00 KST</div>\
                     </div>\
                 </a>\
-                <div class="cp6ab-qr">\
-                    <img src="/line_qr_jp.jpg?v=1" alt="LINE QR" loading="lazy">\
-                    <div class="qrinfo">\
-                        <div class="qrtitle"><i class="fa-brands fa-line" style="color:#06C755;"></i> LINE で相談</div>\
-                        <div class="qrsub">スマホでQRを<br>読み込んでください</div>\
-                        <a class="qrbtn" href="https://line.me/ti/p/~astro.0420" target="_blank" rel="noopener">\
-                            <i class="fa-brands fa-line"></i> LINE追加\
-                        </a>\
-                    </div>\
-                </div>\
             </div>\
         ';
         phoneModal.addEventListener('click', function(e){ if(e.target===phoneModal) window._cp6abClosePhone(); });

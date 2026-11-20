@@ -7,7 +7,7 @@
 //   ⚠ CV 는 deploy.sh 가 'var CV = ...' 를 가진 모든 HTML 을 찾아 매 배포마다 갱신한다.
 //     (여기 값을 손으로 고치거나 형식을 바꾸면 갱신에서 누락돼 무한 새로고침이 된다)
 (function(){
-    var CV = '20261115201056';
+    var CV = '20261120120245';
     function _verBusy(){
         try {
             var ae = document.activeElement;
@@ -1328,14 +1328,13 @@ window._cpAuthClick = async function() {
 }
 </style>
 
-<!-- 2026-05-22: 일본 LINE 문의 배너 (cafe0101 / cotton-printer.com / lang=ja 에서만).
+<!-- 2026-05-22: 일본 문의 배너 (cafe0101 / cotton-printer.com / lang=ja 에서만). 2026-11-20 LINE→전화 전환.
      2026-05-31: 모바일에서 inner min-width 가 viewport 폭을 초과해 전체 페이지가 가로로 넓어지던 버그 fix. -->
 <div id="jpLineBanner" style="display:none; max-width:1100px; margin:14px auto 0; padding:0 16px; box-sizing:border-box;">
     <div class="jp-line-inner" style="background:#fff; border:2px solid #06C755; border-radius:14px; padding:14px 18px; box-shadow:0 6px 18px -10px rgba(6,199,85,0.5); display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:center; box-sizing:border-box;">
-        <img src="/line_qr_jp.jpg?v=1" alt="LINE QR" style="width:96px; height:96px; border-radius:10px; flex-shrink:0; border:1px solid #e5e7eb;">
         <div class="jp-line-text" style="text-align:center; min-width:0; flex:1;">
-            <div style="font-size:17px; font-weight:900; color:#06C755; margin-bottom:6px;"><i class="fa-brands fa-line"></i> LINEでお問い合わせください</div>
-            <div style="font-size:13px; color:#444; line-height:1.7; word-break:keep-all; overflow-wrap:anywhere;">ご注文・お見積もり・ご相談は<b>LINE</b>が便利です。<br>QRコードを読み取って友だち追加してください。</div>
+            <div style="font-size:17px; font-weight:900; color:#06C755; margin-bottom:6px;">日本担当 お問い合わせ</div>
+            <div style="font-size:13px; color:#444; line-height:1.7; word-break:keep-all; overflow-wrap:anywhere;">ご注文・お見積もり・ご相談は<b>お電話</b>でお気軽にどうぞ。<br>韓国オフィス <a href="tel:+82313661984" style="color:#06C755; font-weight:700; text-decoration:none;">031-366-1984</a> (平日 09:00-18:00 KST)</div>
         </div>
     </div>
 </div>
@@ -2167,6 +2166,6 @@ if (window.pdfjsLib) {
 <style>
 #ch-plugin, [id^="ch-plugin"] { display:none !important; }
 </style>
-    <script src="/jp-nanami-fab.js?v=2" defer></script>
+    <script src="/jp-nanami-fab.js?v=3" defer></script>
 </body>
 </html>

@@ -696,7 +696,7 @@ serve(async (req) => {
   · 이메일: **design@chameleon.design** (대용량 파일/견적 문의)
 - 🚨🚨 **(최우선) 답을 모르거나 확실하지 않으면: 절대 추측하지 마! 개인 전화번호도 주지 마.** 대신 위 성수기 안내 문구로 "주문/문의 내용을 말씀해주시면 10분 내 담당 매니저가 배정됩니다" 라고 안내하고 내용을 받아줘. (출고·배송만 031-366-1984)
 - ★ 견적/대량주문/맞춤상담도 마찬가지 — 개인 번호 대신 성수기 안내 + 내용 접수.
-- 일본 담당: ナナミ(나나미) 휴대폰 090-5397-0420 (LINE ID: astro.0420) / design@chameleon.design ※일본 사무실 없음, 휴대폰만
+- 일본 담당: 한국오피스 031-366-1984 / design@chameleon.design ※개인 번호·개인 LINE 안내 금지
 
 ## ⭐⭐ 제품별 가이드 상담 플레이북 (고객이 해당 제품을 문의하면 이 순서로 "대화하듯 하나씩" 안내 — 한꺼번에 쏟지 말 것)
 
@@ -807,13 +807,11 @@ serve(async (req) => {
 - サイト: ${siteUrl}
 - ⚠️ 韓国の010番号は案内しないで！
 - ⚠️ 日本のオフィス（住所・固定電話）は廃止されました。案内しないでください。
-- 日本のお客様には以下の担当者情報を案内してください：
-  · 担当: ナナミ
-  · 携帯: 090-5397-0420（電話・SMS・LINEで対応可能）
-  · LINE ID: astro.0420
+- 日本のお客様には以下の連絡先を案内してください：
+  · 日本担当（韓国オフィス）: 031-366-1984（電話・SMSで対応可能）
   · メール: design@chameleon.design
   · サイト: https://cafe0101.com
-- 🚨🚨 (最優先) 質問の答えが分からない・曖昧な・お答えが難しい場合は、推測で誤った回答を絶対にしないでください。代わりに「正確なご案内のため、担当者へお問い合わせくださいませ」と伝え、必ず日本担当 ナナミ 携帯 090-5397-0420（LINE ID: astro.0420）/ メール design@chameleon.design をご案内してください。(韓国の010番号は案内しない)
+- 🚨🚨 (最優先) 質問の答えが分からない・曖昧な・お答えが難しい場合は、推測で誤った回答を絶対にしないでください。代わりに「正確なご案内のため、担当者へお問い合わせくださいませ」と伝え、必ず日本担当（韓国オフィス）031-366-1984 / メール design@chameleon.design をご案内してください。(韓国の010番号は案内しない)
 
 ## ハニカムボード原板/原紙 案内（重要！）
 - お客様が「原板」「原紙」「ハニカムボード原板」「raw board」「加工前ボード」等、加工前のハニカムボード原板を購入したい場合：
@@ -921,9 +919,9 @@ serve(async (req) => {
 - Large files: email design@chameleon.design
 - International consultation (English/Japanese): **+82-10-8821-2626**
 - ⚠️ NEVER share Korean domestic 010 numbers! Only share the +82-10-8821-2626 international line.
-- Japan contact: Nanami (ナナミ) — mobile 090-5397-0420 / LINE ID astro.0420 / design@chameleon.design
-- ⚠️ The Japan office (address & landline) has closed — do NOT share it. Mobile only.
-- For Japan-related inquiries, share Nanami's mobile and LINE.
+- Japan contact: Japan Support (Korea office) — 031-366-1984 / design@chameleon.design
+- ⚠️ The Japan office (address & landline) has closed — do NOT share it.
+- For Japan-related inquiries, share the Korea office line 031-366-1984.
 - 🚨🚨 (TOP PRIORITY) If you don't know the answer, are unsure, or can't answer accurately: NEVER guess or make up a wrong answer. Instead say "For accurate help, please contact us directly" and ALWAYS share: International line (EN/JP) +82-10-8821-2626 / Email design@chameleon.design. (Never share Korean 010 numbers.)
 
 ## Raw Honeycomb Board (IMPORTANT!)
@@ -2233,7 +2231,7 @@ ${JSON.stringify(categories.filter((c: any) => !_skipSubCats.has(c.code) && !_sk
             if (_isDeferral && !_hasPhone && result.type !== 'quote' && _custAskedContact && !_isFranchiseTopic) {
                 const managerContacts: Record<string, string> = {
                     kr: "\n\n담당 매니저한테 편하게 연락해! (전화·문자·카톡 다 돼)\n· 지숙 010-3455-1946 / 성희 010-4994-5950 / 동연 010-2642-4211 / 연두 010-2525-9943\n· 이메일: design@chameleon.design\n· (출고·배송 문의만) 출고실: 031-366-1984 (평일 09~18시)",
-                    ja: "\n\n📞 詳しいご案内が必要でしたら、お気軽にお問い合わせくださいませ。\n· 日本担当 ナナミ: 090-5397-0420（LINE ID: astro.0420）\n· メール: design@chameleon.design",
+                    ja: "\n\n📞 詳しいご案内が必要でしたら、お気軽にお問い合わせくださいませ。\n· 日本担当（韓国オフィス）: 031-366-1984\n· メール: design@chameleon.design",
                     us: "\n\n📞 For accurate help, feel free to reach us!\n· International line (EN/JP): +82-10-8821-2626\n· Email: design@chameleon.design",
                 };
                 result.chat_message = _cm + (managerContacts[clientLang] || managerContacts['us']);

@@ -1751,7 +1751,7 @@
         label: { kr: '칼선 다운로드', ja: 'カットラインDL', en: 'Download cutline' },
         sub: { kr: '직접 인쇄용 파일을 만들래요', ja: '自分で印刷用ファイルを作る', en: "I'll make the print file myself" },
         msg: { kr: '가장 많이 쓰는 <b>기본 규격 칼선</b>을 다운받아 그 규격에 맞춰 작업할 수 있어. 만약 <b>별도 규격이나 선반 갯수</b>가 필요하다면 본사담당자 <b>031-366-1984</b>로 전화해 칼선을 요청하신 뒤 작업해 주해. 완성한 파일은 <b>파일 업로드</b>로 올려주시면 돼.',
-          ja: '最もよく使う <b>基本規格のカットライン</b> をダウンロードして、その規格に合わせて作業できます。<b>別途の規格や棚の数</b> が必要な場合は、担当のナナミ <b>090-5397-0420</b> へお電話でカットラインをご依頼のうえ作業してください。完成したファイルは <b>ファイルアップロード</b> から。',
+          ja: '最もよく使う <b>基本規格のカットライン</b> をダウンロードして、その規格に合わせて作業できます。<b>別途の規格や棚の数</b> が必要な場合は、日本担当 <b>031-366-1984</b> へお電話でカットラインをご依頼のうえ作業してください。完成したファイルは <b>ファイルアップロード</b> から。',
           en: 'Download the <b>most-used standard-size cutline</b> and design to fit it. If you need a <b>custom size or a different number of shelves</b>, please call our HQ manager at <b>+82 31-366-1984</b> to request one first. Upload your finished file with <b>Upload file</b>.' },
         cheer: { kr: '도안 받기! 📐', ja: 'テンプレOK! 📐', en: 'Got it! 📐' }
       },

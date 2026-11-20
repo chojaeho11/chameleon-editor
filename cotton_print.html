@@ -11,7 +11,7 @@
 //   ⚠ CV 는 deploy.sh 가 'var CV = ...' 를 가진 모든 HTML 을 찾아 매 배포마다 갱신한다.
 //     (여기 값을 손으로 고치거나 형식을 바꾸면 갱신에서 누락돼 무한 새로고침이 된다)
 (function(){
-    var CV = '20261115201056';
+    var CV = '20261120120245';
     function _verBusy(){
         try {
             var ae = document.activeElement;
@@ -784,7 +784,7 @@ window._cottonSearch = function(){
         <!-- 2026-06-11: 3컬럼 히어로 박스 삭제 (사용자 요청). 대신 hero 다음에 4 카드 + 6 버튼 노출. CSS 로 강제 숨김. -->
         <div class="cp-hero-3col" style="display:none !important; max-width:1100px; width:100%; margin:24px auto 0; padding:0; grid-template-columns:1fr 1fr 1fr; gap:12px; align-items:stretch;">
 
-            <!-- ▌▌▌ LEFT: 견적 결제 (Nanami QR + 円 입력) ▌▌▌ -->
+            <!-- ▌▌▌ LEFT: 견적 결제 (円 입력) ▌▌▌ -->
             <div id="cpMgrQuoteHero" class="cp-col-card" style="background:radial-gradient(130% 90% at 50% -20%, rgba(6,199,85,0.15) 0%, rgba(255,255,255,0) 42%), linear-gradient(165deg, #2c2c2e 0%, #1a1a1c 45%, #050506 100%); border:1px solid rgba(6,199,85,0.3); border-radius:14px; padding:16px; box-shadow:0 22px 55px -14px rgba(0,0,0,0.75); display:flex; flex-direction:column; font-family:'Pretendard Variable','Pretendard','Inter',sans-serif;">
                 <!-- 매니저/연락처 영역 — KR/JP 분기 -->
                 <div id="cpMgrPhones" style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">
@@ -796,13 +796,12 @@ window._cottonSearch = function(){
                         <a class="cp-kr-phone" href="tel:01025259943" style="display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 4px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); border-radius:8px; text-decoration:none; color:#fff; font-size:10px; font-weight:600;"><span style="opacity:0.7;">연두</span><b style="font-size:11px; white-space:nowrap;">010-2525-9943</b></a>
                         <!-- 2026-09-17(사장님): 본사(031-366-1984) 카드 제거 -->
                     </div>
-                    <!-- JP 전용 ナナミ — QR + 연락처 -->
+                    <!-- JP 전용 日本担当 — 연락처 -->
                     <div class="cp-jp-phone" style="display:none; align-items:center; gap:10px; padding:10px; background:rgba(6,199,85,0.12); border:1px solid rgba(6,199,85,0.45); border-radius:10px; color:#fff;">
-                        <img src="/line_qr_jp.jpg?v=1" alt="LINE QR" style="width:62px; height:62px; border-radius:8px; flex-shrink:0; border:1px solid rgba(255,255,255,0.25); background:#fff;">
                         <div style="text-align:left; flex:1; min-width:0;">
-                            <div style="font-size:10px; font-weight:300; color:#86efac; letter-spacing:0.5px; margin-bottom:3px;"><i class="fa-brands fa-line"></i> LINEで問い合わせ</div>
-                            <div style="font-size:12px; color:#fff; font-weight:500; margin-bottom:2px;">ナナミ <a href="https://line.me/ti/p/~astro.0420" target="_blank" rel="noopener" style="color:#86efac; font-weight:300; text-decoration:none; font-size:11px; margin-left:3px;">@astro.0420</a></div>
-                            <a href="tel:09053970420" style="color:#86efac; font-weight:300; text-decoration:none; font-size:11.5px;"><i class="fa-solid fa-phone" style="font-size:9px;"></i> 090-5397-0420</a>
+                            <div style="font-size:10px; font-weight:300; color:#86efac; letter-spacing:0.5px; margin-bottom:3px;">日本担当 お問い合わせ</div>
+                            <div style="font-size:12px; color:#fff; font-weight:500; margin-bottom:2px;">韓国オフィス</div>
+                            <a href="tel:+82313661984" style="color:#86efac; font-weight:300; text-decoration:none; font-size:11.5px;"><i class="fa-solid fa-phone" style="font-size:9px;"></i> 031-366-1984</a>
                         </div>
                     </div>
                     <!-- US/EN 전용 Hiba — WhatsApp/전화 -->
@@ -862,7 +861,7 @@ window._cottonSearch = function(){
 
         </div>
         <style>
-        /* JP 도메인일 때 한국 매니저 그리드 숨기고 ナナミ 카드 표시 */
+        /* JP 도메인일 때 한국 매니저 그리드 숨기고 日本担当 카드 표시 */
         html[lang="ja"] #cpMgrPhones .cp-kr-phone-grid { display:none !important; }
         html[lang="ja"] #cpMgrPhones .cp-jp-phone { display:flex !important; }
         /* 2026-06-10: JP — 금액 입력/주문하기 영역 숨김, 受付照会 영역 표시 */
@@ -893,7 +892,7 @@ window._cottonSearch = function(){
             // 다국어 라벨
             var L = {
                 ko: { title:'담당 매니저와 상담 후 견적 금액을 입력하세요', desc:'통화·LINE 상담 후 합의된 금액을 입력하면 즉시 결제창이 열립니다.', unit:'원', btn:'⚡ 주문하기', ph:'50,000', min:1000, minAlert:'최소 1,000원부터 입력 가능합니다.' },
-                ja: { title:'ナナミ担当と相談後、ご注文金額を入力してください', desc:'LINE・お電話で相談後、合意金額を入力すると即座に決済画面が開きます。', unit:'円', btn:'⚡ 注文する', ph:'5,000', min:100, minAlert:'最低100円から入力可能です。' },
+                ja: { title:'日本担当と相談後、ご注文金額を入力してください', desc:'お電話で相談後、合意金額を入力すると即座に決済画面が開きます。', unit:'円', btn:'⚡ 注文する', ph:'5,000', min:100, minAlert:'最低100円から入力可能です。' },
                 en: { title:'After consulting your manager, enter the quote amount', desc:'Checkout opens immediately after entering the agreed amount.', unit:'$', btn:'⚡ Order', ph:'50', min:1, minAlert:'Minimum $1.' }
             };
             var t = L[lang] || L.en || L.ko;
@@ -1230,24 +1229,9 @@ window._cottonSearch = function(){
 function openPdSampleRequest() {
     document.getElementById('pdSampleModal').style.display = 'flex';
 }
-// 2026-05-22: LINE 문의 — QR 모달 표시
+// 2026-11-20: 일본담당 퇴사 — LINE 상담(QR) 제거. 전화(한국오피스)로 안내.
 function openLineContact() {
-    var ov = document.createElement('div');
-    ov.style.cssText = 'position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; padding:20px;';
-    function close() { if (ov.parentNode) ov.parentNode.removeChild(ov); }
-    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
-    var box = document.createElement('div');
-    box.style.cssText = 'background:#fff; border-radius:16px; padding:24px; max-width:320px; width:100%; text-align:center;';
-    box.innerHTML = '<div style="font-size:18px; font-weight:900; color:#06C755; margin-bottom:14px;"><i class="fa-brands fa-line"></i> LINE</div>'
-        + '<img src="/line_qr_jp.jpg?v=1" alt="LINE QR" style="width:200px; height:200px; border-radius:12px; border:1px solid #e5e7eb;">'
-        + '<div style="font-size:13px; color:#555; margin-top:12px; line-height:1.7;">QRコードを読み取って友だち追加してください。</div>';
-    var btn = document.createElement('button');
-    btn.textContent = '閉じる';
-    btn.style.cssText = 'margin-top:16px; padding:10px 24px; background:#06C755; color:#fff; border:none; border-radius:8px; font-weight:800; cursor:pointer;';
-    btn.addEventListener('click', close);
-    box.appendChild(btn);
-    ov.appendChild(box);
-    document.body.appendChild(ov);
+    try { location.href = 'tel:+82313661984'; } catch(e) {}
 }
 window.openLineContact = openLineContact;
 </script>
@@ -1716,26 +1700,15 @@ async function submitRollFabricRequest() {
                     <a class="cpct-btn" href="mailto:design@chameleon.design" style="background:linear-gradient(135deg,#f59e0b,#b45309);"><i class="fa-solid fa-envelope"></i> Send Email</a>
                 </div>
             </div>
-            <!-- JP 전용 ナナミ 전화 + QR — JP 일 때만 표시 (다른 로케일에서는 숨김) -->
-            <a href="tel:09053970420" id="cpPhoneNanami" style="display:none; align-items:center; gap:14px; padding:14px 16px; background:rgba(6,199,85,0.12); border:1.5px solid rgba(6,199,85,0.5); border-radius:12px; text-decoration:none; color:#fff;">
-                <div style="width:46px; height:46px; border-radius:50%; background:rgba(6,199,85,0.25); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0;">🇯🇵</div>
+            <!-- JP 전용 日本担当 전화 — JP 일 때만 표시 (다른 로케일에서는 숨김) -->
+            <a href="tel:+82313661984" id="cpPhoneNanami" style="display:none; align-items:center; gap:14px; padding:14px 16px; background:rgba(6,199,85,0.12); border:1.5px solid rgba(6,199,85,0.5); border-radius:12px; text-decoration:none; color:#fff;">
+                <div style="width:46px; height:46px; border-radius:50%; background:rgba(6,199,85,0.25); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0;">🇰🇷</div>
                 <div style="flex:1; min-width:0;">
-                    <div style="font-size:11px; color:#86efac; font-weight:700; letter-spacing:0.5px; margin-bottom:3px;">JAPAN DIRECT · ナナミ</div>
-                    <div style="font-size:18px; color:#fff; font-weight:900; letter-spacing:-0.02em;">090-5397-0420</div>
-                    <div style="font-size:10px; color:rgba(255,255,255,0.55); margin-top:3px;">平日 10:00 - 19:00 JST</div>
+                    <div style="font-size:11px; color:#86efac; font-weight:700; letter-spacing:0.5px; margin-bottom:3px;">韓国オフィス</div>
+                    <div style="font-size:18px; color:#fff; font-weight:900; letter-spacing:-0.02em;">031-366-1984</div>
+                    <div style="font-size:10px; color:rgba(255,255,255,0.55); margin-top:3px;">平日 09:00 - 18:00 (KST)</div>
                 </div>
             </a>
-            <!-- JP 전용 LINE QR — JP 일 때만 표시 -->
-            <div id="cpPhoneNanamiQr" style="display:none; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:14px; background:#fff; border:1.5px solid rgba(6,199,85,0.5); border-radius:12px; box-shadow:0 4px 14px rgba(6,199,85,0.25);">
-                <img src="/line_qr_jp.jpg?v=1" alt="LINE QR" style="width:150px; height:150px; object-fit:contain; display:block; border-radius:6px;">
-                <div style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:800; color:#06C755;">
-                    <i class="fa-brands fa-line" style="font-size:14px;"></i>
-                    <span>QRコードでLINE追加</span>
-                </div>
-                <a href="https://line.me/ti/p/~astro.0420" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; padding:9px 18px; background:linear-gradient(135deg,#06C755,#04a247); color:#fff; border-radius:30px; text-decoration:none; font-size:12.5px; font-weight:700; box-shadow:0 4px 12px rgba(6,199,85,0.35);">
-                    <span>LINEで相談</span>
-                </a>
-            </div>
         </div>
         <div style="margin-top:14px; padding:12px 14px; background:rgba(255,255,255,0.04); border-radius:10px; font-size:11.5px; color:rgba(255,255,255,0.6); line-height:1.5; text-align:center;" id="cpPhoneModalHint">
             상담 후 합의된 금액은 「상담 후 금액주문」 버튼으로 직접 결제하실 수 있습니다.
@@ -1813,7 +1786,7 @@ async function submitRollFabricRequest() {
     if ($('cpPhoneModalHint'))   $('cpPhoneModalHint').textContent   = t.modalHint;
     // 2026-06-12: 로케일별 전화 카드 분기
     //   KR:  본사+매니저 4명 (cpPhoneKr) + 이메일 (cpPhoneHQ). Hyerim/Hiba 숨김
-    //   JP:  ナナミ + LINE QR. Hyerim/Hiba/본사/Email 모두 숨김
+    //   JP:  日本担当 전화(한국오피스). Hyerim/Hiba/본사/Email 모두 숨김
     //   EN+: Hyerim+Hiba (cpPhoneHiba) + 이메일 (cpPhoneHQ). 본사+매니저 숨김
     if (lang === 'ko') {
         var kr   = $('cpPhoneKr');   if (kr)   kr.style.display = 'flex';
@@ -1824,7 +1797,6 @@ async function submitRollFabricRequest() {
         var hiba = $('cpPhoneHiba'); if (hiba) hiba.style.display = 'none';
         var hq   = $('cpPhoneHQ');   if (hq)   hq.style.display = 'none';
         var nan  = $('cpPhoneNanami');   if (nan)  nan.style.display = 'flex';
-        var qr   = $('cpPhoneNanamiQr'); if (qr)   qr.style.display = 'flex';
     }
     // 매니저 4명 동적 로드 (chatbot_knowledge._managers) — KR 전용
     async function _loadCpKrMgrs() {
@@ -2298,23 +2270,20 @@ async function submitRollFabricRequest() {
 </style>
 
 
-<!-- 2026-05-27: 나나미상 인스타 릴스 + 작품 갤러리 + 신뢰 시그널 (JP 전용 - cotton-printer.com 전환률 강화) -->
+<!-- 2026-05-27: 日本担当 인스타 릴스 + 작품 갤러리 + 신뢰 시그널 (JP 전용 - cotton-printer.com 전환률 강화) -->
 <section id="nanamiSection" style="display:none; max-width:1100px; margin:60px auto 0; padding:0 24px;">
-    <!-- 나나미상 프로필 헤더 -->
+    <!-- 日本担当 프로필 헤더 -->
     <div style="background:linear-gradient(135deg,#fff7ed 0%,#fef3c7 100%); border-radius:24px; padding:32px 28px; box-shadow:0 14px 36px -16px rgba(180,83,9,0.25); margin-bottom:32px; position:relative; overflow:hidden;">
         <div style="position:absolute; top:-40px; right:-40px; width:200px; height:200px; background:radial-gradient(circle, rgba(250,204,21,0.25), transparent 70%); border-radius:50%;"></div>
         <!-- 2026-06-01: 녹색 fa-user 아바타 아이콘 제거 (사용자 요청). 텍스트 헤더만 유지. -->
         <div style="display:flex; gap:24px; align-items:center; position:relative; flex-wrap:wrap;">
             <div style="flex:1; min-width:240px;">
                 <div style="font-size:11px; letter-spacing:5px; color:#b45309; font-weight:700; margin-bottom:6px;">— 日本担当 —</div>
-                <h2 style="font-size:26px; font-weight:900; color:#451a03; margin:0 0 8px; letter-spacing:-0.5px;">ナナミがご紹介する商品</h2>
-                <p style="font-size:13.5px; color:#78350f; margin:0 0 12px; line-height:1.6;">東京・大阪 直通担当 ナナミが実際の商品と制作過程を動画でご紹介。<br>ご質問・お見積もりはLINEまたはお電話でお気軽にどうぞ。</p>
+                <h2 style="font-size:26px; font-weight:900; color:#451a03; margin:0 0 8px; letter-spacing:-0.5px;">日本担当がご紹介する商品</h2>
+                <p style="font-size:13.5px; color:#78350f; margin:0 0 12px; line-height:1.6;">日本担当が実際の商品と制作過程を動画でご紹介。<br>ご質問・お見積もりはお電話でお気軽にどうぞ。</p>
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <a href="https://line.me/ti/p/~astro.0420" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; padding:10px 18px; background:#06C755; color:#fff; border-radius:50px; font-size:13px; font-weight:800; text-decoration:none; box-shadow:0 4px 12px rgba(6,199,85,0.3);">
-                        <i class="fa-brands fa-line"></i> LINEで相談する
-                    </a>
-                    <a href="tel:09053970420" style="display:inline-flex; align-items:center; gap:6px; padding:10px 18px; background:#fff; color:#451a03; border:1.5px solid #b45309; border-radius:50px; font-size:13px; font-weight:800; text-decoration:none;">
-                        <i class="fa-solid fa-phone"></i> 090-5397-0420
+                    <a href="tel:+82313661984" style="display:inline-flex; align-items:center; gap:6px; padding:10px 18px; background:#fff; color:#451a03; border:1.5px solid #b45309; border-radius:50px; font-size:13px; font-weight:800; text-decoration:none;">
+                        <i class="fa-solid fa-phone"></i> 031-366-1984
                     </a>
                 </div>
             </div>
@@ -2325,7 +2294,7 @@ async function submitRollFabricRequest() {
     <div style="text-align:center; margin-bottom:22px;">
         <div style="font-size:11px; letter-spacing:5px; color:#b45309; font-weight:700; margin-bottom:8px;">— PRODUCT REELS —</div>
         <h3 style="font-size:24px; font-weight:900; color:#451a03; margin:0 0 6px; letter-spacing:-0.5px;">商品紹介動画</h3>
-        <p style="font-size:13px; color:#9a8a76; margin:0; font-weight:600;">ナナミ担当が実際の商品をInstagramでご紹介しています</p>
+        <p style="font-size:13px; color:#9a8a76; margin:0; font-weight:600;">日本担当が実際の商品をInstagramでご紹介しています</p>
     </div>
     <div class="reel-grid">
         <a class="reel-thumb" href="https://www.instagram.com/reel/DYwRuBuMBra/?utm_source=ig_web_copy_link" target="_blank" rel="noopener noreferrer" style="--g1:#fb7185;--g2:#be185d;">
@@ -2427,7 +2396,7 @@ async function submitRollFabricRequest() {
 @media (max-width:480px) { .gallery-grid { grid-template-columns:repeat(2,1fr); } }
 </style>
 <script>
-// 일본어 도메인/언어일 때만 나나미 섹션 표시
+// 일본어 도메인/언어일 때만 日本担当 소개 섹션 표시
 (function(){
     if ((window.__PS_LANG || '') === 'ja') {
         var el = document.getElementById('nanamiSection');
@@ -3899,9 +3868,8 @@ window.addEventListener('message', function(e){
                     <div style="font-size:12px; font-weight:800; color:#fde047; margin-bottom:8px;"><i class="fa-solid fa-building"></i> 会社情報</div>
                     <div>運営会社: <b>(株)カメレオンプリンティング</b></div>
                     <div>韓国本社: 京畿道高陽市</div>
-                    <div>日本担当: ナナミ (東京・大阪 直通)</div>
-                    <div>電話: <a href="tel:09053970420" style="color:#fde047;">090-5397-0420</a></div>
-                    <div>LINE: <a href="https://line.me/ti/p/~astro.0420" target="_blank" rel="noopener" style="color:#06C755;">astro.0420</a></div>
+                    <div>日本担当 (韓国オフィス直通)</div>
+                    <div>電話: <a href="tel:+82313661984" style="color:#fde047;">031-366-1984</a></div>
                 </div>
                 <div>
                     <div style="font-size:12px; font-weight:800; color:#fde047; margin-bottom:8px;"><i class="fa-solid fa-scale-balanced"></i> ご利用にあたって</div>
@@ -3938,9 +3906,9 @@ function openJpLegal(type){
     var bodies = {
         tokutei: '<table style="width:100%; font-size:13px; line-height:1.8; border-collapse:collapse;">'
             + '<tr><td style="padding:8px; border-bottom:1px solid #eee; font-weight:700; width:35%; background:#faf6ed;">販売事業者</td><td style="padding:8px; border-bottom:1px solid #eee;">(株)カメレオンプリンティング</td></tr>'
-            + '<tr><td style="padding:8px; border-bottom:1px solid #eee; font-weight:700; background:#faf6ed;">運営責任者</td><td style="padding:8px; border-bottom:1px solid #eee;">代表 / 日本担当: ナナミ</td></tr>'
+            + '<tr><td style="padding:8px; border-bottom:1px solid #eee; font-weight:700; background:#faf6ed;">運営責任者</td><td style="padding:8px; border-bottom:1px solid #eee;">代表 / 日本担当</td></tr>'
             + '<tr><td style="padding:8px; border-bottom:1px solid #eee; font-weight:700; background:#faf6ed;">所在地</td><td style="padding:8px; border-bottom:1px solid #eee;">韓国 京畿道 高陽市<br>※日本国内お問い合わせは下記連絡先まで</td></tr>'
-            + '<tr><td style="padding:8px; border-bottom:1px solid #eee; font-weight:700; background:#faf6ed;">電話番号</td><td style="padding:8px; border-bottom:1px solid #eee;">090-5397-0420 (担当: ナナミ)<br>受付: 平日 9:00 - 18:00 (JST)</td></tr>'
+            + '<tr><td style="padding:8px; border-bottom:1px solid #eee; font-weight:700; background:#faf6ed;">電話番号</td><td style="padding:8px; border-bottom:1px solid #eee;">031-366-1984 (日本担当)<br>受付: 平日 09:00 - 18:00 (KST)</td></tr>'
             + '<tr><td style="padding:8px; border-bottom:1px solid #eee; font-weight:700; background:#faf6ed;">メールアドレス</td><td style="padding:8px; border-bottom:1px solid #eee;">design@chameleon.design</td></tr>'
             + '<tr><td style="padding:8px; border-bottom:1px solid #eee; font-weight:700; background:#faf6ed;">商品代金以外の必要料金</td><td style="padding:8px; border-bottom:1px solid #eee;">国際送料 (商品により異なる) / 振込手数料はお客様負担</td></tr>'
             + '<tr><td style="padding:8px; border-bottom:1px solid #eee; font-weight:700; background:#faf6ed;">引渡時期</td><td style="padding:8px; border-bottom:1px solid #eee;">ご入金確認後、製造10日 + 配送5日 (合計約15営業日)</td></tr>'
@@ -5152,7 +5120,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <script src="cotton_print.js?v=7"></script>
 
 
-    <script src="/jp-nanami-fab.js?v=2" defer></script>
+    <script src="/jp-nanami-fab.js?v=3" defer></script>
 
 <!-- 2026-06-11: 로그인 / 회원가입 모달 (cotton 페이지 전용 — 메인 도메인 cafe2626.com 과 호환) -->
 <div id="cpAuthModal" style="display:none; position:fixed; inset:0; z-index:60001; background:rgba(0,0,0,0.65); align-items:center; justify-content:center; padding:16px;" onclick="if(event.target===this)window._cpCloseAuth()">

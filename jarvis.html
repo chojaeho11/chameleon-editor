@@ -751,7 +751,7 @@
         const LANG_MAP = { kr:{tag:'KR 🇰🇷',kb:'ko',cls:'kr'},ko:{tag:'KR 🇰🇷',kb:'ko',cls:'kr'},ja:{tag:'JP 🇯🇵',kb:'ja',cls:'ja'},jp:{tag:'JP 🇯🇵',kb:'ja',cls:'ja'},us:{tag:'US 🇺🇸',kb:'en',cls:'us'},en:{tag:'EN 🇺🇸',kb:'en',cls:'us'} };
         const MGR_TPL = {
             ko:`안녕하세요 고객님 😊\n\n제품·주문 문의는 담당 매니저에게 직접 연락 주세요!\n\n• 지숙 매니저: 010-3455-1946\n• 은미 매니저: 010-7793-5393\n• 성희 매니저: 010-4994-5950\n• 동연 매니저: 010-2642-4211\n• 연두 매니저: 010-2525-9943\n\n📦 출고·배송 문의는 출고실 031-366-1984 (평일 09:00~18:00)\n\n편하신 분께 연락 주세요!`,
-            ja:`お問い合わせありがとうございます 😊\n\n詳しいご案内は担当者に直接ご連絡いただくのが最も早いです。\n\n📞 ナナミ (海外担当): 090-5397-0420\n\nお気軽にご連絡ください!`,
+            ja:`お問い合わせありがとうございます 😊\n\n詳しいご案内は担当者に直接ご連絡いただくのが最も早いです。\n\n📞 日本担当 (韓国オフィス): 031-366-1984\n\nお気軽にご連絡ください!`,
             en:`Hello! Thank you for your inquiry 😊\n\nFor the fastest response, please contact us directly:\n\n📞 CEO Direct (Overseas): +82-10-8821-2626\n\nFeel free to reach out anytime!`
         };
         async function translate(text,to_lang){ try{ const {data,error}=await sb.functions.invoke('translate',{body:{text,to:to_lang}}); if(error){return '';} return (data&&data.translated)?data.translated:''; }catch(e){return '';} }
