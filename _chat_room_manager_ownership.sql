@@ -23,8 +23,20 @@ CREATE TABLE IF NOT EXISTS manager_customers (
 --    (이미 지정된 주문은 절대 덮어쓰지 않음)
 CREATE OR REPLACE FUNCTION _attribute_order_manager()
 RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE mid int; pnorm text;
+DECLARE mid int; pnorm text; is_raw boolean;
 BEGIN
+  -- 2026-12-04 (#79 이선율): 원판/원지 도매(Wholesale Board Prices) 발주는 본사 배정(staff_manager_id=NULL).
+  --   담당 자동배정(전화기반) 건너뜀 → 동연 자동배정 방지.
+  SELECT EXISTS (
+    SELECT 1 FROM jsonb_array_elements(COALESCE(NEW.items,'[]'::jsonb)) e
+    WHERE lower(COALESCE(e->'product'->>'category','')) = 'wholesale board prices'
+       OR lower(COALESCE(e->'product'->>'code','')) LIKE 'hb_rb%'
+       OR COALESCE(e->'product'->>'name','') ~ '원판|원지'
+  ) INTO is_raw;
+  IF is_raw THEN
+    RETURN NEW;  -- 본사(미배정)
+  END IF;
+
   IF NEW.staff_manager_id IS NULL AND NEW.phone IS NOT NULL THEN
     pnorm := regexp_replace(NEW.phone, '[^0-9]', '', 'g');
     IF length(pnorm) >= 9 THEN

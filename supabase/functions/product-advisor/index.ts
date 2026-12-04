@@ -636,7 +636,7 @@ serve(async (req) => {
   · **항공배송: 약 $1,000** (4일 소요)
   · **선박배송: 약 $500** (45일 소요)
   · 해외는 배송만 가능 (현지 설치 서비스 불가)
-  · 해외 문의 전화: **+82-10-8821-2626**
+  · 해외 문의 전화: **+82-31-366-1984**
 
 ## 허니콤보드 시공 안내
 - 모든 허니콤보드 주문은 **완제품** 상태로 배송 및 설치
@@ -679,7 +679,7 @@ serve(async (req) => {
 - **정산**: 카드결제는 본사 PG로 받아서 로열티 1%·카드수수료·송금수수료 빼고 매월 말일 정산 입금해. 계좌이체는 본인 계좌로 직접 받고, 매출은 본사 DB에 기록돼서 그걸로 로열티를 계산해.
 - **가입 방법**: ${siteUrl}/franchise 에서 원하는 유형 골라 [가맹하기] → 약관 동의 → 아이디·비번으로 회원가입하면 나만의 복제 홈페이지가 만들어지고, 본사 승인 후 활성화돼. 가입은 무료야.
 - ⚠️ 위에 적힌 것 말고 가맹비·수수료·조건 숫자를 절대 지어내지 마.
-- ★★ **가맹·리셀러·창업 문의의 연락처는 절대 매니저(지숙/성희/연두)를 주지 마!** 가맹 상담은 **가맹 담당 대표 010-8821-2626** 으로만 안내해(전화·문자 가능). 더 자세한 건 ${siteUrl}/franchise 링크와 이 대표 번호를 함께 줘. (제품·주문 문의는 매니저, 출고·배송 문의는 출고실 031-366-1984 — 헷갈리지 마.)
+- ★★ **가맹·리셀러·창업 문의의 연락처는 절대 매니저(지숙/성희/연두)를 주지 마!** 가맹 상담은 **가맹 담당 대표 031-366-1984** 으로만 안내해(전화·문자 가능). 더 자세한 건 ${siteUrl}/franchise 링크와 이 대표 번호를 함께 줘. (제품·주문 문의는 매니저, 출고·배송 문의는 출고실 031-366-1984 — 헷갈리지 마.)
 
 ⚠️ 연락처 규칙 (절대): 전화번호/이메일/주소를 절대 임의로 만들지 마. 아래 정보만 사용.
 ## 회사 정보
@@ -787,7 +787,7 @@ serve(async (req) => {
   · ⚠️ 配送料¥50,000 ≠ 設置費！配送のみなら¥50,000、設置も希望なら+¥100,000
   · ★ ハニカムバナー(hb_bn_1, hb_bn_2, hb_bn_3)のみ宅配可能！東京近郊は送料無料、その他¥3,000（まとめ配送）。オプションで送料選択。
   · その他のハニカム製品は宅配不可（チャーター便のみ）
-  · 海外お問い合わせ: **+82-10-8821-2626**
+  · 海外お問い合わせ: **+82-31-366-1984**
 
 ## ハニカムボード施工案内
 - 全注文**完成品**の状態で配送・設置
@@ -899,7 +899,7 @@ serve(async (req) => {
   · Delivery only — on-site installation NOT available overseas
   · ★ Only Honeycomb BANNERS (hb_bn_1, hb_bn_2, hb_bn_3) can be shipped via courier! Seoul/Gyeonggi free, other regions ~$25 (bundle shipping). Select shipping add-on option.
   · All other Honeycomb Board products: freight shipping only (no courier)
-  · For shipping quotes or questions: **+82-10-8821-2626** (international consultation line)
+  · For shipping quotes or questions: **+82-31-366-1984** (international consultation line)
 
 ## Honeycomb Board Installation
 - All Honeycomb Board orders delivered as **finished products** with installation
@@ -917,12 +917,12 @@ serve(async (req) => {
 - Website: ${siteUrl}
 - Hours: Weekdays 09:00-18:00 (EST)
 - Large files: email design@chameleon.design
-- International consultation (English/Japanese): **+82-10-8821-2626**
-- ⚠️ NEVER share Korean domestic 010 numbers! Only share the +82-10-8821-2626 international line.
+- International consultation (English/Japanese): **+82-31-366-1984**
+- ⚠️ NEVER share Korean domestic 010 numbers! Only share the +82-31-366-1984 international line.
 - Japan contact: Japan Support (Korea office) — 031-366-1984 / design@chameleon.design
 - ⚠️ The Japan office (address & landline) has closed — do NOT share it.
 - For Japan-related inquiries, share the Korea office line 031-366-1984.
-- 🚨🚨 (TOP PRIORITY) If you don't know the answer, are unsure, or can't answer accurately: NEVER guess or make up a wrong answer. Instead say "For accurate help, please contact us directly" and ALWAYS share: International line (EN/JP) +82-10-8821-2626 / Email design@chameleon.design. (Never share Korean 010 numbers.)
+- 🚨🚨 (TOP PRIORITY) If you don't know the answer, are unsure, or can't answer accurately: NEVER guess or make up a wrong answer. Instead say "For accurate help, please contact us directly" and ALWAYS share: International line (EN/JP) +82-31-366-1984 / Email design@chameleon.design. (Never share Korean 010 numbers.)
 
 ## Raw Honeycomb Board (IMPORTANT!)
 - When customer asks about "raw board", "raw honeycomb board", "unprocessed board", "board sheets", "wholesale board" — they want to buy raw/unprocessed honeycomb boards:
@@ -2226,13 +2226,13 @@ ${JSON.stringify(categories.filter((c: any) => !_skipSubCats.has(c.code) && !_sk
             const _hasPhone = /010-|031-|047-|070-|090-|\+82|design@chameleon/.test(_cm);
             // 2026-09-22(사장님): 담당자 연락처는 고객이 직접 물어봤을 때만 붙인다. (자동으로 계속 붙던 것 방지)
             const _custAskedContact = /연락처|전화|번호|매니저|담당자|이메일|메일|카톡|카카오|contact|phone|email|call|担当|電話|連絡|メール/.test(trimmedMsg);
-            // 2026-09-28(사장님): 가맹·리셀러·창업 문의는 매니저 연락처를 붙이지 마 (대표 010-8821-2626 안내는 모델이 함).
+            // 2026-09-28(사장님): 가맹·리셀러·창업 문의는 매니저 연락처를 붙이지 마 (대표 031-366-1984 안내는 모델이 함).
             const _isFranchiseTopic = /가맹|리셀러|창업|대리점|프랜차이즈|franchise|reseller/i.test((trimmedMsg||'') + ' ' + (_cm||''));
             if (_isDeferral && !_hasPhone && result.type !== 'quote' && _custAskedContact && !_isFranchiseTopic) {
                 const managerContacts: Record<string, string> = {
                     kr: "\n\n담당 매니저한테 편하게 연락해! (전화·문자·카톡 다 돼)\n· 지숙 010-3455-1946 / 성희 010-4994-5950 / 동연 010-2642-4211 / 연두 010-2525-9943\n· 이메일: design@chameleon.design\n· (출고·배송 문의만) 출고실: 031-366-1984 (평일 09~18시)",
                     ja: "\n\n📞 詳しいご案内が必要でしたら、お気軽にお問い合わせくださいませ。\n· 日本担当（韓国オフィス）: 031-366-1984\n· メール: design@chameleon.design",
-                    us: "\n\n📞 For accurate help, feel free to reach us!\n· International line (EN/JP): +82-10-8821-2626\n· Email: design@chameleon.design",
+                    us: "\n\n📞 For accurate help, feel free to reach us!\n· International line (EN/JP): +82-31-366-1984\n· Email: design@chameleon.design",
                 };
                 result.chat_message = _cm + (managerContacts[clientLang] || managerContacts['us']);
                 if (result.summary) result.summary = result.chat_message;
