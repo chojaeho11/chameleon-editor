@@ -8,7 +8,7 @@
     // 2026-07-07: [버전 자동 갱신] 관리자 페이지도 구버전 캐시를 스스로 최신화 (deploy.sh 가 아래 CV + version.txt 를 동일 stamp 로 교체).
     //   이게 없어서 관리자 페이지가 구버전 코드로 남아 '버그제보 승인이 저장 안 됨' 등 반영 지연이 있었음.
     (function(){
-        var CV = '20261205010821';
+        var CV = '20261205011606';
         function _verBusy(){
             try {
                 var ae = document.activeElement;
@@ -2931,6 +2931,8 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
             <div id="ldSummary" style="margin-bottom:16px;"></div>
             <!-- 연도별 막대그래프 (지표별 추이) -->
             <div id="ldCharts" style="margin-bottom:20px;"></div>
+            <!-- 전년 동월 대비 성장률 (월별 1~12월) -->
+            <div id="ldMonthlyYoY" style="margin-bottom:20px;"></div>
             <!-- 연도별 비용 비율표 -->
             <div id="ldRatios" style="margin-bottom:20px;"></div>
             <!-- 연도별 월간표 (세로 스크롤) -->
@@ -2955,6 +2957,11 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
         function yearTotals(y){ var t={rev:0,exp:0,profit:0}; MONTHS.forEach(function(m){ var s=data[y][m], rev=revOf(s), exp=expOf(s); t.rev+=rev; t.exp+=exp; t.profit+=(rev-exp); }); return t; }
         function sumField(y,f){ var s=0; MONTHS.forEach(function(m){ s+=(data[y][m][f]||0); }); return s; }
         function fmtShort(n){ var a=Math.abs(n); if(a>=1e8) return (n/1e8).toFixed(1)+'억'; if(a>=1e4) return Math.round(n/1e4).toLocaleString('ko-KR')+'만'; return won(n); }
+        // 2023년은 비용이 9~12월만 기록돼 손익이 과대 → 보고상 0 처리
+        var PROFIT_HIDE={2023:true};
+        function profitOf(y){ return PROFIT_HIDE[y]?0:yearTotals(y).profit; }
+        function marginOf(y){ if(PROFIT_HIDE[y]) return 0; var t=yearTotals(y); return t.rev?t.profit/t.rev*100:0; }
+        function monthRev(y,m){ return (data[y]&&data[y][m])?revOf(data[y][m]):0; }
 
         function renderCharts(){
             var box=document.getElementById('ldCharts'); if(!box) return;
@@ -2962,11 +2969,14 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
             var defs=[
                 {title:'합산매출', color:'#257de0', pct:false, val:function(y){return yearTotals(y).rev;}},
                 {title:'합산지출', color:'#ec4647', pct:false, val:function(y){return yearTotals(y).exp;}},
-                {title:'합산손익', color:'#008a17', pct:false, val:function(y){return yearTotals(y).profit;}},
-                {title:'이익률',   color:'#6a4ce2', pct:true,  val:function(y){var t=yearTotals(y);return t.rev?t.profit/t.rev*100:0;}},
+                {title:'합산손익', color:'#008a17', pct:false, val:function(y){return profitOf(y);}},
+                {title:'전년대비 성장률', color:'#0ea5a0', pct:true, val:function(y){ var r=yearTotals(y).rev, pr=data[y-1]?yearTotals(y-1).rev:0; return (pr>0&&r)?((r-pr)/pr*100):0; }},
+                {title:'이익률',   color:'#6a4ce2', pct:true,  val:function(y){return marginOf(y);}},
+                {title:'재료비',   color:'#e11d48', pct:false, val:function(y){return sumField(y,'material');}},
                 {title:'인건비',   color:'#f47230', pct:false, val:function(y){return sumField(y,'labor');}},
                 {title:'운송비',   color:'#00b894', pct:false, val:function(y){return sumField(y,'shipping');}},
-                {title:'투자비',   color:'#f2a600', pct:false, val:function(y){return sumField(y,'investment');}}
+                {title:'투자비',   color:'#f2a600', pct:false, val:function(y){return sumField(y,'investment');}},
+                {title:'세금',     color:'#9333ea', pct:false, val:function(y){return sumField(y,'tax');}}
             ];
             box.innerHTML='<div style="font-size:13px;color:#334155;margin:0 0 8px;">연도별 추이 <span style="color:#94a3b8;font-weight:400;">(지표별 세로 막대, 각 그래프는 독립 축)</span></div>'
                 +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">'
@@ -3001,6 +3011,37 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
                 +'<div style="display:flex;align-items:stretch;gap:8px;">'+cols+'</div></div>';
         }
 
+        // 전년 동월 대비 성장률 (매출, 월별 1~12월) — 전년도 데이터가 있는 해마다 가로 막대 1줄
+        function renderMonthlyYoY(){
+            var box=document.getElementById('ldMonthlyYoY'); if(!box) return;
+            var ys=years.slice().sort(function(a,b){return b-a;}).filter(function(y){ return data[y-1]; });
+            if(!ys.length){ box.innerHTML=''; return; }
+            var H=96;
+            var cards=ys.map(function(y){
+                var items=MONTHS.map(function(m){ var cur=monthRev(y,m), prev=monthRev(y-1,m); return (cur>0&&prev>0)?((cur-prev)/prev*100):null; });
+                var valid=items.filter(function(v){return v!=null;});
+                var posMax=Math.max.apply(null,valid.concat([0])), negMax=-Math.min.apply(null,valid.concat([0]));
+                posMax=Math.max(0,posMax); negMax=Math.max(0,negMax); var total=(posMax+negMax)||1, zeroTop=posMax/total*H;
+                var cols=MONTHS.map(function(m,i){
+                    var v=items[i];
+                    if(v==null){ return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="font-size:10px;color:#cbd5e1;">-</div><div style="position:relative;height:'+H+'px;width:100%;"><div style="position:absolute;left:8%;right:8%;top:'+zeroTop+'px;border-top:1px solid #e7e7e7;"></div></div><div style="font-size:10px;color:#94a3b8;">'+m+'</div></div>'; }
+                    var barH=Math.abs(v)/total*H, barStyle, radius, col=(v>=0)?'#047857':'#dc2626';
+                    if(v>=0){ barStyle='top:'+(zeroTop-barH)+'px;height:'+barH+'px;'; radius='4px 4px 0 0'; }
+                    else{ barStyle='top:'+zeroTop+'px;height:'+barH+'px;'; radius='0 0 4px 4px'; }
+                    return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;">'
+                        +'<div style="font-size:10px;color:'+col+';white-space:nowrap;">'+(v>=0?'+':'')+v.toFixed(0)+'%</div>'
+                        +'<div title="'+y+'년 '+m+'월: '+(v>=0?'+':'')+v.toFixed(1)+'% (전년동월대비)" style="position:relative;height:'+H+'px;width:100%;">'
+                            +'<div style="position:absolute;left:8%;right:8%;top:'+zeroTop+'px;border-top:1px solid #e7e7e7;"></div>'
+                            +'<div style="position:absolute;left:26%;right:26%;'+barStyle+'background:'+col+';border-radius:'+radius+';"></div>'
+                        +'</div><div style="font-size:10px;color:#666;">'+m+'</div></div>';
+                }).join('');
+                return '<div style="border:1px solid #eef2f7;border-radius:8px;padding:12px 12px 10px;background:#fff;margin-bottom:12px;">'
+                    +'<div style="font-size:12px;color:#334155;margin-bottom:10px;">'+y+'년 <span style="color:#94a3b8;">(vs '+(y-1)+'년, 월별 매출 %)</span></div>'
+                    +'<div style="display:flex;align-items:stretch;gap:5px;">'+cols+'</div></div>';
+            }).join('');
+            box.innerHTML='<div style="font-size:13px;color:#334155;margin:0 0 8px;">전년 동월 대비 성장률 <span style="color:#94a3b8;font-weight:400;">(1월~12월, 매출 기준)</span></div>'+cards;
+        }
+
         function renderRatios(){
             var box=document.getElementById('ldRatios'); if(!box) return;
             var ys=years.slice().sort(function(a,b){return b-a;}); // 최근→과거(열)
@@ -3031,8 +3072,8 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
                 + ys.map(function(y){ var t=yearTotals(y); return cell(t.exp, t.rev, true); }).join('') + '</tr>';
             // 합산손익 / 이익률
             var profRow='<tr style="background:#fafbfc;"><td style="padding:8px 12px;color:#047857;">합산손익 <span style="font-weight:400;color:#94a3b8;font-size:11px;">(이익률)</span></td>'
-                + ys.map(function(y){ var t=yearTotals(y); var pct=t.rev>0?(t.profit/t.rev*100):0;
-                    return '<td style="padding:8px 12px;text-align:right;white-space:nowrap;font-weight:600;"><div style="font-variant-numeric:tabular-nums;color:'+(t.profit<0?'#dc2626':'#047857')+';">'+fmtShort(t.profit)+'</div><div style="font-size:11px;color:'+(t.profit<0?'#dc2626':'#94a3b8')+';">'+(t.rev>0?pct.toFixed(1)+'%':'-')+'</div></td>';
+                + ys.map(function(y){ var pf=profitOf(y), mg=marginOf(y);
+                    return '<td style="padding:8px 12px;text-align:right;white-space:nowrap;font-weight:600;"><div style="font-variant-numeric:tabular-nums;color:'+(pf<0?'#dc2626':'#047857')+';">'+fmtShort(pf)+'</div><div style="font-size:11px;color:'+(pf<0?'#dc2626':'#94a3b8')+';">'+mg.toFixed(1)+'%</div></td>';
                 }).join('') + '</tr>';
             box.innerHTML='<div style="font-size:13px;color:#334155;margin:0 0 8px;">연도별 비용 비율 <span style="color:#94a3b8;font-weight:400;">(각 항목이 매출에서 차지하는 비중)</span></div>'
                 +'<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:13px;min-width:620px;background:#fff;border:1px solid #eef2f7;border-radius:8px;"><thead>'+head+'</thead><tbody>'+rows+expRow+profRow+'</tbody></table></div>';
@@ -3164,15 +3205,16 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
 
         function recomputeSummary(){
             years.forEach(function(y){
-                var t=yearTotals(y);
+                var t=yearTotals(y), pf=profitOf(y), mg=marginOf(y);
                 setCell('sum_'+y+'_rev', won(t.rev));
                 setCell('sum_'+y+'_exp', won(t.exp));
-                setCell('sum_'+y+'_profit', won(t.profit), t.profit<0?'#dc2626':'#047857');
-                setCell('sum_'+y+'_margin', t.rev?(t.profit/t.rev*100).toFixed(1)+'%':'-');
+                setCell('sum_'+y+'_profit', won(pf), pf<0?'#dc2626':'#047857');
+                setCell('sum_'+y+'_margin', PROFIT_HIDE[y]?'0.0%':(t.rev?mg.toFixed(1)+'%':'-'));
                 var pt=data[y-1]?yearTotals(y-1):null;
                 setCell('sum_'+y+'_yoy', (pt&&pt.rev>0&&t.rev)?growth((t.rev-pt.rev)/pt.rev*100):'-');
             });
             renderCharts();
+            renderMonthlyYoY();
             renderRatios();
         }
 
