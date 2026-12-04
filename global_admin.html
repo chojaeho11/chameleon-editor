@@ -8,7 +8,7 @@
     // 2026-07-07: [버전 자동 갱신] 관리자 페이지도 구버전 캐시를 스스로 최신화 (deploy.sh 가 아래 CV + version.txt 를 동일 stamp 로 교체).
     //   이게 없어서 관리자 페이지가 구버전 코드로 남아 '버그제보 승인이 저장 안 됨' 등 반영 지연이 있었음.
     (function(){
-        var CV = '20261205005008';
+        var CV = '20261205005909';
         function _verBusy(){
             try {
                 var ae = document.activeElement;
@@ -2928,7 +2928,9 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
             </div>
             <div id="ldStatus" style="font-size:12px;color:#64748b;margin-bottom:10px;min-height:16px;"></div>
             <!-- 상단 요약 -->
-            <div id="ldSummary" style="margin-bottom:18px;"></div>
+            <div id="ldSummary" style="margin-bottom:16px;"></div>
+            <!-- 연도별 막대그래프 (지표별 추이) -->
+            <div id="ldCharts" style="margin-bottom:20px;"></div>
             <!-- 연도별 월간표 (세로 스크롤) -->
             <div id="ldYears"><div style="padding:20px;color:#64748b;">불러오는 중…</div></div>
             <div style="margin-top:12px;font-size:11px;color:#94a3b8;line-height:1.7;">
@@ -2949,6 +2951,53 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
         function revOf(s){ return (s.honeycomb||0)+(s.misc_income||0); }
         function expOf(s){ return (s.material||0)+(s.labor||0)+(s.shipping||0)+(s.investment||0)+(s.tax||0); }
         function yearTotals(y){ var t={rev:0,exp:0,profit:0}; MONTHS.forEach(function(m){ var s=data[y][m], rev=revOf(s), exp=expOf(s); t.rev+=rev; t.exp+=exp; t.profit+=(rev-exp); }); return t; }
+        function sumField(y,f){ var s=0; MONTHS.forEach(function(m){ s+=(data[y][m][f]||0); }); return s; }
+        function fmtShort(n){ var a=Math.abs(n); if(a>=1e8) return (n/1e8).toFixed(1)+'억'; if(a>=1e4) return Math.round(n/1e4).toLocaleString('ko-KR')+'만'; return won(n); }
+
+        function renderCharts(){
+            var box=document.getElementById('ldCharts'); if(!box) return;
+            var ys=years.slice().sort(function(a,b){return a-b;}); // 시간순(오래된→최근)
+            var defs=[
+                {title:'합산매출', color:'#257de0', pct:false, val:function(y){return yearTotals(y).rev;}},
+                {title:'합산지출', color:'#ec4647', pct:false, val:function(y){return yearTotals(y).exp;}},
+                {title:'합산손익', color:'#008a17', pct:false, val:function(y){return yearTotals(y).profit;}},
+                {title:'이익률',   color:'#6a4ce2', pct:true,  val:function(y){var t=yearTotals(y);return t.rev?t.profit/t.rev*100:0;}},
+                {title:'인건비',   color:'#f47230', pct:false, val:function(y){return sumField(y,'labor');}},
+                {title:'운송비',   color:'#00b894', pct:false, val:function(y){return sumField(y,'shipping');}},
+                {title:'투자비',   color:'#f2a600', pct:false, val:function(y){return sumField(y,'investment');}}
+            ];
+            box.innerHTML='<div style="font-size:13px;color:#334155;margin:0 0 8px;">연도별 추이 <span style="color:#94a3b8;font-weight:400;">(지표별 세로 막대, 각 그래프는 독립 축)</span></div>'
+                +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">'
+                + defs.map(function(d){ return chartCard(d,ys); }).join('')
+                +'</div>';
+        }
+        function chartCard(d,ys){
+            var H=120;
+            var vals=ys.map(d.val);
+            var max=Math.max.apply(null, vals.concat([0])), min=Math.min.apply(null, vals.concat([0]));
+            var posMax=Math.max(0,max), negMax=Math.max(0,-min), total=(posMax+negMax)||1;
+            var zeroTop=posMax/total*H;
+            var cols=ys.map(function(y,i){
+                var v=vals[i], barH=Math.abs(v)/total*H;
+                var disp=d.pct?(v.toFixed(1)+'%'):fmtShort(v);
+                var full=d.pct?(v.toFixed(1)+'%'):(won(v)+'원');
+                var barStyle, radius;
+                if(v>=0){ barStyle='top:'+(zeroTop-barH)+'px;height:'+barH+'px;'; radius='4px 4px 0 0'; }
+                else{ barStyle='top:'+zeroTop+'px;height:'+barH+'px;'; radius='0 0 4px 4px'; }
+                var lblColor=(v<0)?'#dc2626':'#334155';
+                return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;">'
+                    +'<div style="font-size:11px;color:'+lblColor+';font-variant-numeric:tabular-nums;white-space:nowrap;">'+disp+'</div>'
+                    +'<div title="'+d.title+' '+y+'년: '+full+'" style="position:relative;height:'+H+'px;width:100%;">'
+                        +'<div style="position:absolute;left:6%;right:6%;top:'+zeroTop+'px;border-top:1px solid #e7e7e7;"></div>'
+                        +(Math.abs(v)>0?'<div style="position:absolute;left:28%;right:28%;'+barStyle+'background:'+d.color+';border-radius:'+radius+';"></div>':'')
+                    +'</div>'
+                    +'<div style="font-size:11px;color:#666;white-space:nowrap;">'+y+'</div>'
+                +'</div>';
+            }).join('');
+            return '<div style="border:1px solid #eef2f7;border-radius:8px;padding:12px 10px 10px;background:#fff;">'
+                +'<div style="font-size:12px;color:'+d.color+';margin-bottom:10px;text-align:center;">'+d.title+'</div>'
+                +'<div style="display:flex;align-items:stretch;gap:8px;">'+cols+'</div></div>';
+        }
 
         window.ledgerScrollTo=function(y){ var el=document.getElementById('ldyear_'+y); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); };
 
@@ -3084,6 +3133,7 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
                 var pt=data[y-1]?yearTotals(y-1):null;
                 setCell('sum_'+y+'_yoy', (pt&&pt.rev>0&&t.rev)?growth((t.rev-pt.rev)/pt.rev*100):'-');
             });
+            renderCharts();
         }
 
         function recomputeAll(){ years.forEach(recomputeYear); recomputeSummary(); }
