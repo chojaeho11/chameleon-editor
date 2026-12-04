@@ -22018,8 +22018,20 @@ html, body { background: #ffffff !important; }
 
             // 2026-05-14: 매니저 견적 결제 (?quote=ID 로 들어온 경우) → 기존 주문 UPDATE
             var insertedOrder, insertErr, newOrderId;
-            if (window._soPendingQuoteId) {
-                var pendingId = window._soPendingQuoteId;
+            // 2026-12-04 버그#82/#83(박성희·최연두): _soPendingQuoteId 가 이전 견적에서 안 치워졌거나,
+            //   고객이 그 견적과 무관한 별도 결제(예: 100,000원 긴급비용 금액주문)를 했는데도
+            //   기존 대형 견적 주문을 덮어써 total_amount 가 날아가던 치명버그(270만→10만).
+            //   → 이번 결제 카트가 "실제로 그 pending quote 의 항목(__pendingQuoteId === pendingId)"일 때만 UPDATE.
+            //     아니면 스테일 id 로 간주 → 해제하고 새 주문으로 INSERT(기존 주문 100% 보존).
+            var _pqId = window._soPendingQuoteId || null;
+            var _isPendingQuotePay = !!_pqId && Array.isArray(cart) && cart.length > 0
+                && cart.every(function (ci) { return String((ci && ci.__pendingQuoteId) || '') === String(_pqId); });
+            if (_pqId && !_isPendingQuotePay) {
+                console.warn('[so] pendingQuote 불일치 — 기존 주문', _pqId, '보존, 새 주문으로 생성');
+                try { delete window._soPendingQuoteId; delete window._soPendingQuoteCustomerName; delete window._soPendingQuoteCustomerPhone; delete window._soPendingQuoteAddress; } catch (e) {}
+            }
+            if (_isPendingQuotePay) {
+                var pendingId = _pqId;
                 // 상담대기 → 정상 결제 흐름으로 전환: address 등 고객 입력 보강 + payment_method/status 갱신
                 // 2026-09-15(사장님, 긴급): 결제창에서 고객이 수정한 이름·연락처도 반드시 저장(기존엔 누락돼 영수증에 옛 이름이 남던 버그).
                 var updateRow = {
