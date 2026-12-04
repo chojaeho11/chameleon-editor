@@ -358,9 +358,27 @@
         })();
     </script>
 
+    <!-- 2026-12-04 #85(조지숙): 고객 이름·전화번호 검색 -->
+    <div class="db-wrap" style="padding-top:14px; padding-bottom:0;">
+        <input id="dbCustSearch" type="text" autocomplete="off" placeholder="고객 이름 · 전화번호로 검색"
+            oninput="window._dbOnSearch && window._dbOnSearch(this.value)"
+            style="width:100%; box-sizing:border-box; padding:12px 15px; border:1px solid #d2d2d7; border-radius:11px; font-size:14px; font-family:inherit; color:#1d1d1f; outline:none; background:#fff;">
+    </div>
     <main class="db-wrap" id="dbMain">
         <div class="db-loading">불러오는 중...</div>
     </main>
+    <script>
+    // 2026-12-04 #85: 디자이너 보드 고객 검색 — 입력 디바운스 후 render() 재실행(목록만 필터).
+    window._dbSearchQ = '';
+    (function () {
+        var _t = null;
+        window._dbOnSearch = function (v) {
+            window._dbSearchQ = v || '';
+            if (_t) clearTimeout(_t);
+            _t = setTimeout(function () { try { if (typeof render === 'function') render(); } catch (e) { console.warn('[dbSearch]', e); } }, 320);
+        };
+    })();
+    </script>
 
     <!-- 완료/업로드 모달 -->
     <div id="dbCompleteModal" class="db-modal-bg" onclick="if(event.target===this) dbCloseModal()">
@@ -1345,11 +1363,18 @@ async function render() {
     //   진행중 = claimed/완료/정산요청 (관리자=전 디자이너, 디자이너=본인). 완료/정산 = settled(정산 완료)만.
     // 2026-10-20 (버그#69): 결제완료 주문건만 — 신규(open)·진행중(claimed류)에 적용. 완료/정산(settled)·내작업 이력은 유지.
     const _paidOk = await _dbBuildPaidFilter([board, mine]);
-    const _openList = (board || []).filter(r => r.status === 'open' && _paidOk(r));
-    const inprog = (mine || []).filter(r => ['claimed','completed','settlement_requested'].includes(r.status) && _paidOk(r));
-    const done = (mine || []).filter(r => r.status === 'settled');
+    // 2026-12-04 #85(조지숙): 고객 이름·전화번호 검색 필터. 의뢰 설명([고객명 · 전화]) / phone 컬럼 / 제목 매칭.
+    const _dbq = String(window._dbSearchQ || '').trim().toLowerCase();
+    const _dbMatch = (r) => {
+        if (!_dbq) return true;
+        try { return (String(r.description || '') + ' ' + String(r.phone || '') + ' ' + String(r.title || '')).toLowerCase().indexOf(_dbq) >= 0; }
+        catch (e) { return true; }
+    };
+    const _openList = (board || []).filter(r => r.status === 'open' && _paidOk(r) && _dbMatch(r));
+    const inprog = (mine || []).filter(r => ['claimed','completed','settlement_requested'].includes(r.status) && _paidOk(r) && _dbMatch(r));
+    const done = (mine || []).filter(r => r.status === 'settled' && _dbMatch(r));
     // 2026-07-07: "내 작업" 탭 — 내가 받은(담당 디자이너=나) 건 전부 (진행중·완료·정산요청·정산완료 모두 포함).
-    const mywork = (mine || []).filter(r => parseMeta(r.description).designerId === userId);
+    const mywork = (mine || []).filter(r => parseMeta(r.description).designerId === userId && _dbMatch(r));
 
     // 신규의뢰 뱃지는 'open' 만 카운트
     const cOpen = _openList.length;
