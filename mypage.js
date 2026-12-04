@@ -168,6 +168,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     // 대시보드 통계 및 지갑 로그 로드
     loadDashboardStats();
     loadWalletLogs();
+    // 2026-12-05: 리셀러/가맹 카드매출 정산 카드
+    try { loadFrPayout(); } catch (e) { console.warn('[frPayout]', e); }
 
     // 2026-05-31: 사용자 요청 — 마이페이지 진입 시 주문 내역을 기본 표시. 즉시 로드.
     loadOrders();
@@ -2403,4 +2405,92 @@ window.downloadOrderDoc = async function (orderId, docType) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = fileName; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
+};
+
+// ========= 2026-12-05: 리셀러/가맹 카드매출 정산·출금 =========
+let _frPayoutState = { avail: 0, method: 'cash' };
+function _frWon(n) { return (Number(n) || 0).toLocaleString('ko-KR'); }
+async function loadFrPayout() {
+    if (!currentUser) return;
+    const card = document.getElementById('frPayoutCard');
+    if (!card) return;
+    let st = null;
+    try { const { data } = await sb.rpc('fr_payout_status'); st = data; } catch (e) { console.warn('[fr_payout_status]', e); return; }
+    if (!st || !st.is_franchise) { card.style.display = 'none'; return; }
+    _frPayoutState.avail = Number(st.available) || 0;
+    card.style.display = '';
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('frPayoutAvail', _frWon(st.available));
+    set('frPayoutGross', _frWon(st.card_eligible));
+    set('frPayoutSettled', _frWon(st.settled));
+    // 내역
+    try {
+        const { data: rows } = await sb.from('franchise_payouts').select('created_at,method,gross_amount,fee_pct,net_amount,status').order('created_at', { ascending: false }).limit(5);
+        const box = document.getElementById('frPayoutHistory');
+        if (box && rows && rows.length) {
+            const smap = { pending: '승인대기', paid: '완료', rejected: '반려' };
+            const mmap = { cash: '현금출금', credit: '포인트전환' };
+            box.innerHTML = '<div style="font-weight:700; margin-bottom:6px; color:#a5b4fc;">최근 정산 내역</div>'
+                + rows.map(r => '<div style="display:flex; justify-content:space-between; padding:3px 0;"><span>' + (mmap[r.method] || r.method) + ' · ' + _frWon(r.net_amount) + '원</span><span style="opacity:0.8;">' + (smap[r.status] || r.status) + '</span></div>').join('');
+        } else if (box) { box.innerHTML = ''; }
+    } catch (e) {}
+}
+window.openFrPayout = function (method) {
+    _frPayoutState.method = method;
+    const $ = (id) => document.getElementById(id);
+    if ($('frPmTitle')) $('frPmTitle').textContent = method === 'cash' ? '💳 현금 출금 신청' : '🪙 포인트 전환';
+    if ($('frPmNotice')) $('frPmNotice').innerHTML = method === 'cash'
+        ? '카드매출을 현금으로 출금합니다. 공제 <b>15%</b> 후 입금됩니다. (본사 승인 후 지급)'
+        : '카드매출을 사이트 포인트로 전환합니다. 공제 <b>8%</b> 후 <b>즉시</b> 적립됩니다.';
+    if ($('frPmFeePct')) $('frPmFeePct').textContent = method === 'cash' ? '15' : '8';
+    if ($('frPmNetLabel')) $('frPmNetLabel').textContent = method === 'cash' ? '실수령액' : '적립 포인트';
+    if ($('frPmSubmit')) $('frPmSubmit').textContent = method === 'cash' ? '출금 신청' : '포인트 전환';
+    if ($('frPmBankFields')) $('frPmBankFields').style.display = method === 'cash' ? '' : 'none';
+    if ($('frPmAvail')) $('frPmAvail').textContent = _frWon(_frPayoutState.avail);
+    if ($('frPmGross')) $('frPmGross').value = '';
+    if ($('frPmPreviewBox')) $('frPmPreviewBox').style.display = 'none';
+    const m = $('frPayoutModal'); if (m) m.style.display = 'flex';
+};
+window.closeFrPayout = function () { const m = document.getElementById('frPayoutModal'); if (m) m.style.display = 'none'; };
+window._frPmPreview = function () {
+    const g = Math.floor(Number(document.getElementById('frPmGross').value) || 0);
+    const pct = _frPayoutState.method === 'cash' ? 0.15 : 0.08;
+    const box = document.getElementById('frPmPreviewBox');
+    if (g >= 10000) {
+        const fee = Math.ceil(g * pct), net = g - fee;
+        document.getElementById('frPmFee').textContent = _frWon(fee);
+        document.getElementById('frPmNet').textContent = _frWon(net);
+        if (box) box.style.display = '';
+    } else if (box) { box.style.display = 'none'; }
+};
+window.submitFrPayout = async function () {
+    const btn = document.getElementById('frPmSubmit');
+    const g = Math.floor(Number(document.getElementById('frPmGross').value) || 0);
+    if (g < 10000) { showToast('최소 10,000원 이상 입력해주세요.', 'warn'); return; }
+    if (g > _frPayoutState.avail) { showToast('정산 가능액을 초과했습니다.', 'warn'); return; }
+    const method = _frPayoutState.method;
+    const val = (id) => (document.getElementById(id) || {}).value || '';
+    if (method === 'cash') {
+        if (!val('frPmBank').trim() || !val('frPmAccount').trim() || !val('frPmHolder').trim()) { showToast('은행·계좌·예금주를 입력해주세요.', 'warn'); return; }
+    } else {
+        if (!confirm('카드매출 ' + _frWon(g) + '원을 8% 공제 후 포인트로 전환합니다. 전환하시겠습니까?')) return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = '처리 중...'; }
+    try {
+        const { data, error } = await sb.rpc('fr_payout_request', {
+            p_gross: g, p_method: method,
+            p_bank_name: val('frPmBank') || null, p_account: val('frPmAccount') || null,
+            p_holder: val('frPmHolder') || null, p_rrn: val('frPmRrn') || null, p_phone: val('frPmPhone') || null
+        });
+        if (error) throw error;
+        if (!data || data.ok === false) { showToast((data && data.error) || '처리 실패', 'error'); if (btn) { btn.disabled = false; btn.textContent = method === 'cash' ? '출금 신청' : '포인트 전환'; } return; }
+        window.closeFrPayout();
+        if (method === 'credit') showToast('포인트 ' + _frWon(data.net) + 'P가 적립되었습니다! 🪙', 'success');
+        else showToast('출금 신청이 접수되었습니다. 승인 후 ' + _frWon(data.net) + '원이 입금됩니다.', 'success');
+        await loadFrPayout();
+        try { await loadWalletLogs(); } catch (e) {}
+    } catch (e) {
+        console.error('[submitFrPayout]', e);
+        showToast('오류: ' + (e.message || e), 'error');
+    } finally { if (btn) { btn.disabled = false; btn.textContent = method === 'cash' ? '출금 신청' : '포인트 전환'; } }
 };

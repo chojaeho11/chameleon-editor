@@ -7,7 +7,7 @@
 //   ⚠ CV 는 deploy.sh 가 'var CV = ...' 를 가진 모든 HTML 을 찾아 매 배포마다 갱신한다.
 //     (여기 값을 손으로 고치거나 형식을 바꾸면 갱신에서 누락돼 무한 새로고침이 된다)
 (function(){
-    var CV = '20261204224607';
+    var CV = '20261205001945';
     function _verBusy(){
         try {
             var ae = document.activeElement;
@@ -443,6 +443,27 @@
         </div>
 
         <div id="tab-profit" class="mp-section">
+            <!-- 2026-12-05: 리셀러/가맹 카드매출 정산·출금 -->
+            <div id="frPayoutCard" style="display:none; background:linear-gradient(135deg,#312e81,#4f46e5); color:#fff; padding:26px 28px; border-radius:16px; margin-bottom:22px;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;">
+                    <div>
+                        <h3 style="margin:0; font-size:16px; color:#c7d2fe;">🏪 리셀러 카드매출 정산</h3>
+                        <p style="margin:5px 0 0; font-size:12px; color:#a5b4fc;">내 스토어로 들어온 <b>카드결제 매출</b>에서 정산받을 수 있어요. (계좌이체 매출은 이미 받으신 금액입니다)</p>
+                    </div>
+                    <span style="background:#fbbf24; color:#1e293b; font-size:11px; font-weight:800; padding:4px 8px; border-radius:6px;">정산</span>
+                </div>
+                <div style="font-size:34px; font-weight:800; margin:16px 0 4px; letter-spacing:-1px; color:#fde68a;">
+                    <span id="frPayoutAvail">0</span> <span style="font-size:18px; font-weight:normal;">원</span>
+                </div>
+                <div style="font-size:12px; color:#a5b4fc; margin-bottom:18px;">
+                    누적 카드매출 <b id="frPayoutGross">0</b>원 · 기정산 <b id="frPayoutSettled">0</b>원
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" onclick="window.openFrPayout('cash')" style="flex:1; min-width:150px; background:#fff; color:#4338ca; border:none; padding:13px; border-radius:9px; font-weight:800; cursor:pointer; font-size:14px;">💳 현금 출금 <span style="font-weight:600; opacity:0.75;">(−15%)</span></button>
+                    <button type="button" onclick="window.openFrPayout('credit')" style="flex:1; min-width:150px; background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.3); padding:13px; border-radius:9px; font-weight:800; cursor:pointer; font-size:14px;">🪙 포인트 전환 <span style="font-weight:600; opacity:0.85;">(−8%, 즉시)</span></button>
+                </div>
+                <div id="frPayoutHistory" style="margin-top:18px; font-size:12px; color:#c7d2fe;"></div>
+            </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
                 
                 <div style="background: #1e293b; color: white; padding: 30px; border-radius: 16px;">
@@ -506,8 +527,36 @@
 
     </main>
 
+    <!-- 2026-12-05: 리셀러 정산 출금/전환 모달 -->
+    <div id="frPayoutModal" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+      <div class="modal-box" style="background:#fff; padding:24px; border-radius:12px; width:400px; max-width:92vw; max-height:90vh; overflow-y:auto;">
+        <h3 id="frPmTitle" style="margin:0 0 6px;">💳 현금 출금 신청</h3>
+        <p id="frPmNotice" style="font-size:12.5px; color:#64748b; margin:0 0 16px; line-height:1.5;"></p>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:12px; font-weight:700;">정산할 카드매출 금액</label>
+          <input type="number" id="frPmGross" oninput="window._frPmPreview&&window._frPmPreview()" style="width:100%; padding:9px; border:1px solid #ddd; border-radius:7px; box-sizing:border-box;" placeholder="10,000 이상">
+          <div style="font-size:11.5px; color:#6366f1; margin-top:4px;">정산 가능액: <b id="frPmAvail">0</b>원</div>
+        </div>
+        <div id="frPmPreviewBox" style="display:none; background:#f8fafc; border:1px solid #e2e8f0; border-radius:9px; padding:12px 14px; font-size:13px; margin-bottom:12px; line-height:1.7;">
+          <div style="display:flex; justify-content:space-between;"><span>공제(<span id="frPmFeePct">15</span>%)</span><span style="color:#dc2626;">− <span id="frPmFee">0</span>원</span></div>
+          <div style="display:flex; justify-content:space-between; font-weight:800; color:#111827; border-top:1px solid #e2e8f0; margin-top:6px; padding-top:6px;"><span id="frPmNetLabel">실수령액</span><span><span id="frPmNet">0</span>원</span></div>
+        </div>
+        <div id="frPmBankFields">
+          <div style="margin-bottom:10px;"><label style="font-size:12px; font-weight:700;">은행명</label><input type="text" id="frPmBank" autocomplete="off" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:7px; box-sizing:border-box;"></div>
+          <div style="margin-bottom:10px;"><label style="font-size:12px; font-weight:700;">계좌번호</label><input type="text" id="frPmAccount" autocomplete="off" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:7px; box-sizing:border-box;"></div>
+          <div style="margin-bottom:10px;"><label style="font-size:12px; font-weight:700;">예금주</label><input type="text" id="frPmHolder" autocomplete="off" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:7px; box-sizing:border-box;"></div>
+          <div style="margin-bottom:10px;"><label style="font-size:12px; font-weight:700;">주민등록번호 <span style="font-weight:400; color:#94a3b8;">(세무신고용)</span></label><input type="text" id="frPmRrn" autocomplete="off" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:7px; box-sizing:border-box;"></div>
+          <div style="margin-bottom:10px;"><label style="font-size:12px; font-weight:700;">연락처</label><input type="text" id="frPmPhone" autocomplete="off" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:7px; box-sizing:border-box;"></div>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:8px;">
+          <button type="button" onclick="window.closeFrPayout()" style="flex:1; background:#f1f5f9; color:#334155; border:none; padding:12px; border-radius:8px; font-weight:700; cursor:pointer;">취소</button>
+          <button type="button" id="frPmSubmit" onclick="window.submitFrPayout()" style="flex:2; background:#4f46e5; color:#fff; border:none; padding:12px; border-radius:8px; font-weight:800; cursor:pointer;">신청</button>
+        </div>
+      </div>
+    </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
-    <script type="module" src="./mypage.js?v=293"></script>
+    <script type="module" src="./mypage.js?v=294"></script>
     <div id="withdrawModal" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
     <div class="modal-box" style="background:white; padding:25px; border-radius:12px; width:380px;">
         
