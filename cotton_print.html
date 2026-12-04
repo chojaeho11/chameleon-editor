@@ -11,7 +11,7 @@
 //   ⚠ CV 는 deploy.sh 가 'var CV = ...' 를 가진 모든 HTML 을 찾아 매 배포마다 갱신한다.
 //     (여기 값을 손으로 고치거나 형식을 바꾸면 갱신에서 누락돼 무한 새로고침이 된다)
 (function(){
-    var CV = '20261204221548';
+    var CV = '20261204223541';
     function _verBusy(){
         try {
             var ae = document.activeElement;
@@ -807,7 +807,7 @@ window._cottonSearch = function(){
                     <!-- US/EN 전용 Hiba — WhatsApp/전화 -->
                     <div class="cp-us-phone" style="display:none; flex-direction:column; gap:6px; padding:14px 12px; background:rgba(96,165,250,0.12); border:1px solid rgba(96,165,250,0.45); border-radius:10px; color:#fff; text-align:center;">
                         <div style="font-size:10px; font-weight:300; color:#93c5fd; letter-spacing:1px; text-transform:uppercase;">📱 Korea HQ</div>
-                        <div style="font-size:14px; color:#fff; font-weight:500;">Hiba</div>
+                        <div style="font-size:14px; color:#fff; font-weight:500;">한국 본사</div>
                         <a href="tel:+82313661984" style="color:#93c5fd; font-weight:400; text-decoration:none; font-size:13px;"><i class="fa-solid fa-phone" style="font-size:10px;"></i> +82 31 366 1984</a>
                         <div style="font-size:10px; color:rgba(255,255,255,0.6); font-weight:300; margin-top:2px;">English · 中文 · العربية · Español · Deutsch · Français</div>
                     </div>
@@ -1662,7 +1662,7 @@ async function submitRollFabricRequest() {
                         <div class="cpct-info">
                             <div class="cpct-role">KOREA HQ</div>
                             <div class="cpct-phone">Korea HQ · +82 31 366 1984</div>
-                            <div class="cpct-sub">English · Mon-Fri 09:00 - 18:00 KST</div>
+                            <div class="cpct-sub">English · 中文 · العربية · Español · Deutsch · Français · Mon-Fri 09:00 - 18:00 KST</div>
                         </div>
                     </div>
                     <div class="cpct-btns">
@@ -1670,21 +1670,7 @@ async function submitRollFabricRequest() {
                         <a class="cpct-btn wa" href="https://api.whatsapp.com/send?phone=82313661984" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
                     </div>
                 </div>
-                <!-- Card 2: Hiba · International Manager (Morocco) -->
-                <div class="cpct-card hiba">
-                    <div class="cpct-head">
-                        <div class="cpct-avatar"><i class="fa-solid fa-user"></i></div>
-                        <div class="cpct-info">
-                            <div class="cpct-role">GLOBAL DIRECT · International Manager</div>
-                            <div class="cpct-phone">Hiba · +212 617-901092</div>
-                            <div class="cpct-sub">English · 中文 · العربية · Español · Deutsch · Français</div>
-                        </div>
-                    </div>
-                    <div class="cpct-btns">
-                        <a class="cpct-btn call-i" href="tel:+212617901092"><i class="fa-solid fa-phone"></i> Call</a>
-                        <a class="cpct-btn wa" href="https://api.whatsapp.com/send?phone=212617901092" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-                    </div>
-                </div>
+                <!-- 2026-12-04: 전 언어 동일번호 → Hiba(모로코) 중복 카드 제거, 한국 본사 카드 하나로 통일 -->
             </div>
             <!-- 2026-06-12: 본사 전화번호 대신 대표 이메일 카드. cpct-card.email 클래스로 통일 (JP 일 때 숨김 처리는 cpPhoneHQ ID 유지) -->
             <div id="cpPhoneHQ" class="cpct-card email" style="display:flex; flex-direction:column; gap:10px; padding:14px 14px; background:rgba(251,191,36,0.12); border:1.5px solid rgba(251,191,36,0.5); border-radius:12px;">
@@ -4743,7 +4729,7 @@ footer_contact_title: {
 },
 footer_contact_info: {
     ko:'📧 design@chameleon.design<br>🕐 평일 09:00~18:00',
-    ja:'📞 047-712-1148<br>📧 design@chameleon.design<br>🕐 平日 09:00~18:00 (JST)',
+    ja:'📞 +82-31-366-1984<br>📧 design@chameleon.design<br>🕐 平日 09:00~18:00 (JST)',
     en:'📧 design@chameleon.design<br>📞 +82-31-366-1984<br>🕐 Mon-Fri 09:00~18:00 (KST)',
     zh:'📧 design@chameleon.design<br>📞 +82-31-366-1984<br>🕐 周一至周五 09:00~18:00 (KST)',
     ar:'📧 design@chameleon.design<br>📞 1984-366-31-82+<br>🕐 الاثنين-الجمعة 09:00~18:00',

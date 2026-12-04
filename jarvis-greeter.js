@@ -255,7 +255,7 @@
   function addGreetActions() {
     var b = _root.querySelector('.jvg-body');
     var wrap = document.createElement('div'); wrap.className = 'jvg-quick';
-    var hq = (_lang === 'ja') ? '047-712-1148' : '031-366-1984';
+    var hq = (_lang === 'ja') ? '+82-31-366-1984' : '031-366-1984';
     var acts = [
       { label: tr('매니저 안내', '担当マネージャー', 'Manager'), fn: _jvgShowManagers },
       { label: tr('이메일 안내', 'メール', 'Email'), fn: function () { _jvgReply(tr('이메일 안내', 'メール', 'Email'), tr('이메일로 문의할래? 여기로 보내줘:\ndesign@chameleon.design', 'メールはこちら:\ndesign@chameleon.design', 'Email us:\ndesign@chameleon.design')); } },
