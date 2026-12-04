@@ -8,7 +8,7 @@
     // 2026-07-07: [버전 자동 갱신] 관리자 페이지도 구버전 캐시를 스스로 최신화 (deploy.sh 가 아래 CV + version.txt 를 동일 stamp 로 교체).
     //   이게 없어서 관리자 페이지가 구버전 코드로 남아 '버그제보 승인이 저장 안 됨' 등 반영 지연이 있었음.
     (function(){
-        var CV = '20261205013521';
+        var CV = '20261205014400';
         function _verBusy(){
             try {
                 var ae = document.activeElement;
@@ -2952,7 +2952,7 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
         function blankYear(){ var y={}; MONTHS.forEach(function(m){ var o={}; FIELDS.forEach(function(f){o[f]=0;}); y[m]=o; }); return y; }
         function growth(n){ var c=n>=0?'#047857':'#dc2626'; return '<span style="color:'+c+';">'+(n>=0?'+':'')+n.toFixed(1)+'%</span>'; }
         function setCell(id,val,color){ var el=document.getElementById(id); if(!el) return; el.innerHTML=val; if(color!=null) el.style.color=color; }
-        function revOf(s){ return (s.honeycomb||0)+(s.misc_income||0); }
+        function revOf(s){ return (s.honeycomb||0); } // 매출 = 허니콤 실매출만 (잡이익 제외, 사장님 2026-12-05 결정)
         function expOf(s){ return (s.material||0)+(s.labor||0)+(s.shipping||0)+(s.investment||0)+(s.tax||0); }
         function yearTotals(y){ var t={rev:0,exp:0,profit:0}; MONTHS.forEach(function(m){ var s=data[y][m], rev=revOf(s), exp=expOf(s); t.rev+=rev; t.exp+=exp; t.profit+=(rev-exp); }); return t; }
         function sumField(y,f){ var s=0; MONTHS.forEach(function(m){ s+=(data[y][m][f]||0); }); return s; }
@@ -2967,9 +2967,10 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
             var box=document.getElementById('ldCharts'); if(!box) return;
             var ys=years.slice().sort(function(a,b){return a-b;}); // 시간순(오래된→최근)
             var defs=[
-                {title:'합산매출', color:'#257de0', pct:false, val:function(y){return yearTotals(y).rev;}},
+                {title:'매출 (허니콤)', color:'#257de0', pct:false, val:function(y){return yearTotals(y).rev;}},
+                {title:'잡이익 (매출 외)', color:'#64748b', pct:false, val:function(y){return sumField(y,'misc_income');}},
                 {title:'합산지출', color:'#ec4647', pct:false, val:function(y){return yearTotals(y).exp;}},
-                {title:'합산손익', color:'#008a17', pct:false, val:function(y){return profitOf(y);}},
+                {title:'손익 (잡이익 제외)', color:'#008a17', pct:false, val:function(y){return profitOf(y);}},
                 {title:'전년대비 성장률', color:'#0ea5a0', pct:true, val:function(y){ var r=yearTotals(y).rev, pr=data[y-1]?yearTotals(y-1).rev:0; return (pr>0&&r)?((r-pr)/pr*100):0; }},
                 {title:'이익률',   color:'#6a4ce2', pct:true,  val:function(y){return marginOf(y);}},
                 {title:'재료비',   color:'#e11d48', pct:false, val:function(y){return sumField(y,'material');}},
@@ -3058,13 +3059,19 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
             // 합산지출 소계
             var expRow='<tr style="border-top:2px solid #e5e7eb;background:#fafbfc;"><td style="padding:8px 12px;color:#b91c1c;">합산지출</td>'
                 + ys.map(function(y){ var t=yearTotals(y); return cell(t.exp, t.rev, true); }).join('') + '</tr>';
-            // 합산손익 / 이익률
-            var profRow='<tr style="background:#fafbfc;"><td style="padding:8px 12px;color:#047857;">합산손익 <span style="font-weight:400;color:#94a3b8;font-size:11px;">(이익률)</span></td>'
+            // 매출(허니콤) 기준 참고행
+            var revRow='<tr style="background:#f6f9ff;"><td style="padding:8px 12px;color:#1d4ed8;">매출 <span style="font-weight:400;color:#94a3b8;font-size:11px;">(허니콤 실매출)</span></td>'
+                + ys.map(function(y){ return '<td style="padding:8px 12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#1d4ed8;">'+fmtShort(yearTotals(y).rev)+'</td>'; }).join('') + '</tr>';
+            // 잡이익 참고행 (매출 외 수입)
+            var miscRow='<tr><td style="padding:8px 12px;color:#64748b;">잡이익 <span style="font-weight:400;color:#94a3b8;font-size:11px;">(매출 외 수입·손익 제외)</span></td>'
+                + ys.map(function(y){ var mi=sumField(y,'misc_income'); return '<td style="padding:8px 12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#64748b;">'+(mi?fmtShort(mi):'-')+'</td>'; }).join('') + '</tr>';
+            // 손익 / 이익률 (잡이익 제외)
+            var profRow='<tr style="background:#fafbfc;"><td style="padding:8px 12px;color:#047857;">손익 <span style="font-weight:400;color:#94a3b8;font-size:11px;">(잡이익 제외·이익률)</span></td>'
                 + ys.map(function(y){ var pf=profitOf(y), mg=marginOf(y);
                     return '<td style="padding:8px 12px;text-align:right;white-space:nowrap;font-weight:600;"><div style="font-variant-numeric:tabular-nums;color:'+(pf<0?'#dc2626':'#047857')+';">'+fmtShort(pf)+'</div><div style="font-size:11px;color:'+(pf<0?'#dc2626':'#94a3b8')+';">'+mg.toFixed(1)+'%</div></td>';
                 }).join('') + '</tr>';
             box.innerHTML='<div style="font-size:13px;color:#334155;margin:0 0 8px;">연도별 비용 비율 <span style="color:#94a3b8;font-weight:400;">(각 항목이 매출에서 차지하는 비중)</span></div>'
-                +'<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:13px;min-width:620px;background:#fff;border:1px solid #eef2f7;border-radius:8px;"><thead>'+head+'</thead><tbody>'+rows+expRow+profRow+'</tbody></table></div>';
+                +'<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:13px;min-width:620px;background:#fff;border:1px solid #eef2f7;border-radius:8px;"><thead>'+head+'</thead><tbody>'+rows+expRow+revRow+miscRow+profRow+'</tbody></table></div>';
         }
 
         window.ledgerScrollTo=function(y){ var el=document.getElementById('ldyear_'+y); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); };
@@ -3100,18 +3107,19 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
         function renderSummary(){
             var vb='border-left:1px solid #e5e7eb;';
             var head='<tr style="color:#64748b;border-bottom:2px solid #e5e7eb;text-align:right;">'
-                +'<th style="text-align:left;padding:8px 10px;">연도</th><th style="padding:8px 12px;'+vb+'">합산매출</th><th style="padding:8px 12px;'+vb+'">합산지출</th><th style="padding:8px 12px;'+vb+'">합산손익</th><th style="padding:8px 12px;'+vb+'">이익률</th><th style="padding:8px 12px;'+vb+'">전년대비 매출</th></tr>';
+                +'<th style="text-align:left;padding:8px 10px;">연도</th><th style="padding:8px 12px;'+vb+'">매출<br><span style="font-weight:400;font-size:11px;color:#94a3b8;">허니콤 실매출</span></th><th style="padding:8px 12px;'+vb+'">잡이익<br><span style="font-weight:400;font-size:11px;color:#94a3b8;">매출 외 수입</span></th><th style="padding:8px 12px;'+vb+'">합산지출</th><th style="padding:8px 12px;'+vb+'">손익<br><span style="font-weight:400;font-size:11px;color:#94a3b8;">잡이익 제외</span></th><th style="padding:8px 12px;'+vb+'">이익률</th><th style="padding:8px 12px;'+vb+'">전년대비 매출</th></tr>';
             var sy=years.slice().sort(function(a,b){return a-b;}); // 오름차순 → 2026 맨 아래
             var body=sy.map(function(y){
                 return '<tr style="border-bottom:1px solid #f1f5f9;text-align:right;cursor:pointer;" onclick="ledgerScrollTo('+y+')">'
                     +'<td style="text-align:left;padding:8px 10px;color:#334155;">'+y+'년</td>'
                     +'<td id="sum_'+y+'_rev" style="padding:8px 12px;color:#1d4ed8;'+vb+'"></td>'
+                    +'<td id="sum_'+y+'_misc" style="padding:8px 12px;color:#94a3b8;'+vb+'"></td>'
                     +'<td id="sum_'+y+'_exp" style="padding:8px 12px;color:#b91c1c;'+vb+'"></td>'
                     +'<td id="sum_'+y+'_profit" style="padding:8px 12px;'+vb+'"></td>'
                     +'<td id="sum_'+y+'_margin" style="padding:8px 12px;color:#64748b;'+vb+'"></td>'
                     +'<td id="sum_'+y+'_yoy" style="padding:8px 12px;'+vb+'"></td></tr>';
             }).join('');
-            document.getElementById('ldSummary').innerHTML='<div style="font-size:13px;color:#334155;margin-bottom:6px;">연간 요약 <span style="color:#94a3b8;font-weight:400;">(행 클릭 시 해당 연도로 이동)</span></div>'
+            document.getElementById('ldSummary').innerHTML='<div style="font-size:13px;color:#334155;margin-bottom:6px;">연간 요약 <span style="color:#94a3b8;font-weight:400;">(행 클릭 시 해당 연도로 이동 · 매출=허니콤 실매출, 잡이익은 별도)</span></div>'
                 +'<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:13px;min-width:620px;background:#fcfdff;border:1px solid #eef2f7;border-radius:8px;">'
                 +'<thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>';
         }
@@ -3135,15 +3143,15 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
             }
             var body='';
             body+=inputRow('허니콤보드','honeycomb');
-            body+=inputRow('잡이익','misc_income');
-            body+=calcRow('합산매출','rev','#1d4ed8','#eff6ff');
+            body+=inputRow('잡이익 (매출 외)','misc_income');
+            body+=calcRow('매출 (허니콤)','rev','#1d4ed8','#eff6ff');
             body+=inputRow('재료비','material');
             body+=inputRow('인건비','labor');
             body+=inputRow('운송비','shipping');
             body+=inputRow('투자비','investment');
             body+=inputRow('세금','tax');
             body+=calcRow('합산지출','exp','#b91c1c','#fef2f2');
-            body+=calcRow('합산손익','profit','#047857','#ecfdf5');
+            body+=calcRow('손익 (잡이익 제외)','profit','#047857','#ecfdf5');
             body+=calcRow('이익률','margin','#64748b');
             body+=calcRow('전월대비 성장률','mom','#64748b');
             body+=calcRow('전년동월대비 성장률','yoy','#64748b');
@@ -3197,6 +3205,7 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
             years.forEach(function(y){
                 var t=yearTotals(y), pf=profitOf(y), mg=marginOf(y);
                 setCell('sum_'+y+'_rev', won(t.rev));
+                setCell('sum_'+y+'_misc', won(sumField(y,'misc_income')));
                 setCell('sum_'+y+'_exp', won(t.exp));
                 setCell('sum_'+y+'_profit', won(pf), pf<0?'#dc2626':'#047857');
                 setCell('sum_'+y+'_margin', PROFIT_HIDE[y]?'0.0%':(t.rev?mg.toFixed(1)+'%':'-'));
