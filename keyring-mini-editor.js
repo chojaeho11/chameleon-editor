@@ -17,7 +17,7 @@ export async function openMiniKeyringEditor(containerEl, imageFile, onConfirm, o
 
     es = {
         container: containerEl,
-        canvas, ctx: null,
+         canvas, ctx: null,
         offCanvas: null, offCtx: null,
         origW: 0, origH: 0,
         origDataURL: null,

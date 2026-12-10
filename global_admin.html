@@ -8,7 +8,7 @@
     // 2026-07-07: [버전 자동 갱신] 관리자 페이지도 구버전 캐시를 스스로 최신화 (deploy.sh 가 아래 CV + version.txt 를 동일 stamp 로 교체).
     //   이게 없어서 관리자 페이지가 구버전 코드로 남아 '버그제보 승인이 저장 안 됨' 등 반영 지연이 있었음.
     (function(){
-        var CV = '20261205014656';
+        var CV = '20261210200246';
         function _verBusy(){
             try {
                 var ae = document.activeElement;
@@ -3131,7 +3131,7 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
             th+='<th style="padding:8px 8px;text-align:right;min-width:104px;background:#eef2ff;">총계</th>';
             function inputRow(label,f){
                 var tds=''; MONTHS.forEach(function(m){
-                    tds+='<td style="padding:3px 4px;text-align:right;"><input data-y="'+y+'" data-m="'+m+'" data-f="'+f+'" value="'+(data[y][m][f]||'')+'" oninput="ldInput(this)" style="width:78px;text-align:right;border:1px solid #bfdbfe;background:#f0f7ff;border-radius:4px;padding:4px 5px;font-size:12px;"></td>';
+                    tds+='<td style="padding:3px 4px;text-align:right;"><input data-y="'+y+'" data-m="'+m+'" data-f="'+f+'" value="'+(data[y][m][f]?Number(data[y][m][f]).toLocaleString('ko-KR'):'')+'" inputmode="numeric" oninput="ldInput(this)" style="width:92px;text-align:right;border:1px solid #bfdbfe;background:#f0f7ff;border-radius:4px;padding:4px 5px;font-size:12px;"></td>';
                 });
                 tds+='<td id="'+p+'tot_'+f+'" style="padding:6px 8px;text-align:right;background:#f8fafc;color:#64748b;"></td>';
                 return '<tr><td style="position:sticky;left:0;background:#fff;padding:6px 10px;color:#334155;">'+label+'</td>'+tds+'</tr>';
@@ -3171,6 +3171,19 @@ function escapeHtml(s) { return (s||'').replace(/[<>&"']/g, c => ({'<':'&lt;','>
         window.ldInput=function(el){
             var y=parseInt(el.getAttribute('data-y'),10), m=parseInt(el.getAttribute('data-m'),10), f=el.getAttribute('data-f');
             data[y][m][f]=parseNum(el.value);
+            // 천단위 콤마 자동 표시 (커서 위치 유지: 커서 앞 숫자 개수 기준)
+            try{
+                var raw=el.value, caret=el.selectionStart==null?raw.length:el.selectionStart;
+                var digitsBefore=raw.slice(0,caret).replace(/[^0-9]/g,'').length;
+                var neg=/^\s*-/.test(raw), digits=raw.replace(/[^0-9]/g,'');
+                var fmt=digits?(neg?'-':'')+Number(digits).toLocaleString('ko-KR'):(neg?'-':'');
+                if(fmt!==raw){
+                    el.value=fmt;
+                    var pos=0, cnt=0; if(neg) pos=1;
+                    while(pos<fmt.length && cnt<digitsBefore){ if(/[0-9]/.test(fmt[pos])) cnt++; pos++; }
+                    el.setSelectionRange(pos,pos);
+                }
+            }catch(_e){}
             // 입력 한 번에 전 연도 표·요약·차트·비율표·월별매출표 모두 연동 재계산
             recomputeAll();
         };
