@@ -177,6 +177,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     // 2026-08-11: 체험단 승인 팝업 '글쓰러 가기'(mypage.html?tab=blog)로 진입 시 SNS 후기 작성 탭을 기본으로 열고 입력창으로 이동.
     try {
         var _mpTab = new URLSearchParams(location.search).get('tab');
+        // 2026-12-11: 홈 혜택 모달 「내 적립금 보기」(mypage.html?tab=points) → 수익 탭의 보유 마일리지 카드로 이동
+        if (_mpTab === 'points') {
+            switchTab('profit');
+            setTimeout(function(){
+                var pe = document.getElementById('displayTotalMileage');
+                if (pe) { try { pe.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(_){ } }
+            }, 500);
+        }
         if (_mpTab === 'blog') {
             switchTab('blog');
             setTimeout(function(){
